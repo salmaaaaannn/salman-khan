@@ -47,7 +47,7 @@ const LINKS: ReadonlyArray<readonly [number, number]> = [
   [2, 5],
 ];
 
-const SWATCHES = ['#191c20', '#22262b', '#2c3137', '#8a929c', '#0891b2', '#22d3ee', '#d97706', '#fbbf24'];
+const SWATCHES = ['#191c20', '#22262b', '#2c3137', '#8a929c', '#0e4296', '#1558c9', '#1558c9', '#8eb4f0'];
 
 function Panel({ spec, i }: { spec: PanelSpec; i: number }) {
   const ref = useRef<Mesh>(null);
@@ -128,7 +128,7 @@ function Connectors() {
 
 function Swatches() {
   const group = useRef<Group>(null);
-  const mats = useMemo(() => SWATCHES.map((c) => new MeshBasicMaterial({ color: new Color(c).multiplyScalar(c === '#22d3ee' || c === '#fbbf24' ? 1.6 : 1), transparent: true, opacity: 0, toneMapped: false, fog: true })), []);
+  const mats = useMemo(() => SWATCHES.map((c) => new MeshBasicMaterial({ color: new Color(c).multiplyScalar(c === '#1558c9' || c === '#8eb4f0' ? 1.6 : 1), transparent: true, opacity: 0, toneMapped: false, fog: true })), []);
   const tagA = useMemo(() => new MeshBasicMaterial({ map: tagTexture('OBSIDIAN COMMAND · DESIGN SYSTEM', 'cyan', 16), transparent: true, depthTest: false, depthWrite: false, opacity: 0, toneMapped: false, fog: true }), []);
   const tagB = useMemo(() => new MeshBasicMaterial({ map: tagTexture('CONFIGURATION ENGINE', 'amber', 10), transparent: true, depthTest: false, depthWrite: false, opacity: 0, toneMapped: false, fog: true }), []);
   const knobs = useRef<Array<Mesh | null>>([]);

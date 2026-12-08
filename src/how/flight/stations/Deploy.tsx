@@ -88,7 +88,7 @@ export function Deploy({ stage, portrait }: Props) {
   const nodeMats = useMemo(
     () => [
       new MeshBasicMaterial({ color: COLORS.cyan.clone().multiplyScalar(2.2), toneMapped: false, fog: true }),
-      new MeshBasicMaterial({ color: new Color('#d8fbff').multiplyScalar(2), toneMapped: false, fog: true }),
+      new MeshBasicMaterial({ color: new Color('#d5e3f8').multiplyScalar(2), toneMapped: false, fog: true }),
       new MeshBasicMaterial({ color: COLORS.amberHi.clone().multiplyScalar(1.8), toneMapped: false, fog: true }),
     ],
     [],
@@ -112,9 +112,9 @@ export function Deploy({ stage, portrait }: Props) {
   const cardMats = useMemo(
     () =>
       [
-        specCardTexture('Engineers led', team?.value ?? '6', '2 backend · 2 frontend · 2 QA', 'cyan'),
-        specCardTexture('TravelDesk MVP', 'SOLO', 'built and deployed, now a team', 'cyan'),
-        specCardTexture('Flagship platforms', flagships?.value ?? '4', 'scoped and built inside Paytm', 'amber'),
+        specCardTexture('Featured projects', team?.value ?? '8', 'AI, full-stack & 3D systems', 'cyan'),
+        specCardTexture('Hackathons', '3x 1ST', 'Jai Hind · KC · Kirti (2026)', 'cyan'),
+        specCardTexture('Engineering stack', flagships?.value ?? 'AI + WEB', 'Next.js · FastAPI · RAG · ML', 'amber'),
       ].map((map) => new MeshBasicMaterial({ map, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: true })),
     [team?.value, flagships?.value],
   );
@@ -283,7 +283,7 @@ export function DeployServer({ layout }: { layout: TrackLayout }) {
   const halo = useRef<Mesh>(null);
 
   const slabGeo = useMemo(() => new BoxGeometry(1.7, 0.36, 1.0), []);
-  const slabMat = useMemo(() => new MeshBasicMaterial({ color: new Color('#0d1d24'), transparent: true, opacity: 0, fog: false }), []);
+  const slabMat = useMemo(() => new MeshBasicMaterial({ color: new Color('#0b1018'), transparent: true, opacity: 0, fog: false }), []);
   const ledGeo = useMemo(() => new BoxGeometry(0.13, 0.055, 0.02), []);
   const ledMat = useMemo(() => new MeshBasicMaterial({ toneMapped: false, transparent: true, opacity: 0, fog: false }), []);
   const frameGeo = useMemo(() => new EdgesGeometry(new BoxGeometry(1.95, SLABS * 0.44 + 0.2, 1.15)), []);
@@ -352,7 +352,7 @@ export function DeployServer({ layout }: { layout: TrackLayout }) {
         dummy.position.set(-0.55 + k * 0.22, (i - (SLABS - 1) / 2) * 0.44, 0.51);
         dummy.updateMatrix();
         ld?.setMatrixAt(i * LEDS + k, dummy.matrix);
-        ld?.setColorAt(i * LEDS + k, new Color('#0c242c'));
+        ld?.setColorAt(i * LEDS + k, new Color('#0c121c'));
       }
     }
     if (sl) sl.instanceMatrix.needsUpdate = true;
@@ -389,7 +389,7 @@ export function DeployServer({ layout }: { layout: TrackLayout }) {
         const row = Math.floor(i / LEDS);
         // Rows light from the bottom up; the amber ones are "in flight" and flicker.
         const on = i < count;
-        if (!on) col.set('#0c242c');
+        if (!on) col.set('#0c121c');
         else if ((i * 7 + Math.floor(t * 2.2)) % 11 === 0) col.copy(COLORS.amberHi).multiplyScalar(2.6);
         else col.copy(COLORS.cyanHi).multiplyScalar(1.7 + 1.3 * flash * (row === SLABS - 1 ? 1 : 0.4));
         ld.setColorAt(i, col);

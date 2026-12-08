@@ -14,10 +14,14 @@ export interface DomainLook {
 }
 
 const LOOKS: Readonly<Record<string, DomainLook>> = {
-  product: { shape: 'octa', tone: 'cyan' },
-  technical: { shape: 'cube', tone: 'cyan' },
-  'ai-native-build': { shape: 'icosa', tone: 'amber' },
-  delivery: { shape: 'tetra', tone: 'cyan' },
+  languages: { shape: 'tetra', tone: 'cyan' },
+  frontend: { shape: 'octa', tone: 'cyan' },
+  backend: { shape: 'cube', tone: 'cyan' },
+  'ai-ml': { shape: 'icosa', tone: 'amber' },
+  databases: { shape: 'cube', tone: 'cyan' },
+  'realtime-3d': { shape: 'octa', tone: 'cyan' },
+  devops: { shape: 'tetra', tone: 'cyan' },
+  'ai-tools': { shape: 'icosa', tone: 'amber' },
 };
 
 const FALLBACK: DomainLook = { shape: 'octa', tone: 'cyan' };

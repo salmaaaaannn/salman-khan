@@ -5,7 +5,15 @@
  * model into positions, so renaming or adding a node here re-lays the scene with no code change.
  */
 
-export type BayId = 'traveldesk' | 'hrms' | 'cloud-commerce' | 'ai-to-com';
+export type BayId =
+  | 'nura-ai'
+  | 'royals-scoutiq'
+  | '2d-metaverse'
+  | 'cyberdome'
+  | 'evocity-nexus'
+  | 'cybershield-x'
+  | 'ai-fitness-tracker'
+  | 'smartwrite';
 
 export type BayNodeKind =
   | 'frontend'

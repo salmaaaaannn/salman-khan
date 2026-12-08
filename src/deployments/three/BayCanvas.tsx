@@ -103,7 +103,7 @@ export default function BayCanvas({ spec, active, open, frameEl, paused, reduced
       camera={{ fov: 30, near: 0.5, far: 160, position: [0, 0, 30] }}
       gl={{ antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false }}
       onCreated={({ gl }) => {
-        gl.setClearColor('#07080a');
+        gl.setClearColor('#030407');
         gl.domElement.addEventListener('webglcontextlost', (event) => {
           event.preventDefault();
           onLost();
@@ -113,8 +113,8 @@ export default function BayCanvas({ spec, active, open, frameEl, paused, reduced
       style={{ position: 'absolute', inset: 0, touchAction: 'pan-y' }}
       aria-hidden="true"
     >
-      <color attach="background" args={['#07080a']} />
-      <fog attach="fog" args={['#07080a', 20, 60]} />
+      <color attach="background" args={['#030407']} />
+      <fog attach="fog" args={['#030407', 20, 60]} />
       <BayScene
         spec={spec}
         lit={lit}

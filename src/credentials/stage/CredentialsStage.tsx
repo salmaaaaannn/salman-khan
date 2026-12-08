@@ -112,22 +112,22 @@ function World({ specs, store, tier, reduced, onReady, onDpr }: { specs: readonl
   useEffect(() => () => kit.dispose(), [kit]);
   return (
     <>
-      <color attach="background" args={['#07080a']} />
+      <color attach="background" args={['#030407']} />
       <Rig store={store} reduced={reduced} tier={tier} onDpr={onDpr} />
       <GridWall store={store} still={reduced} />
       <Environment resolution={256} frames={1}>
         {/* Studio strips the glass and metal pick up: cyan from the left, a warm key from the right, a soft box above and in front. */}
-        <Lightformer form="rect" intensity={5} color="#22d3ee" position={[-7, 1, 2]} scale={[6, 12, 1]} rotation-y={Math.PI / 2} />
-        <Lightformer form="rect" intensity={6} color="#f59e0b" position={[7, 2, 3]} scale={[4, 10, 1]} rotation-y={-Math.PI / 2} />
+        <Lightformer form="rect" intensity={5} color="#1558c9" position={[-7, 1, 2]} scale={[6, 12, 1]} rotation-y={Math.PI / 2} />
+        <Lightformer form="rect" intensity={6} color="#3d74e0" position={[7, 2, 3]} scale={[4, 10, 1]} rotation-y={-Math.PI / 2} />
         <Lightformer form="rect" intensity={6} color="#ffffff" position={[0, 7, 1]} scale={[14, 3, 1]} rotation-x={Math.PI / 2} />
-        <Lightformer form="rect" intensity={3} color="#bff6ff" position={[-3.5, 2.5, 8]} scale={[4, 2, 1]} rotation-y={Math.PI} />
+        <Lightformer form="rect" intensity={3} color="#c5d4f2" position={[-3.5, 2.5, 8]} scale={[4, 2, 1]} rotation-y={Math.PI} />
         <Lightformer form="rect" intensity={3.5} color="#ffffff" position={[-3.6, 0, 5]} scale={[0.5, 9, 1]} rotation-y={Math.PI * 0.8} />
         <Lightformer form="rect" intensity={3.5} color="#ffffff" position={[3.6, 0, 5]} scale={[0.5, 9, 1]} rotation-y={-Math.PI * 0.8} />
-        <Lightformer form="rect" intensity={3} color="#f59e0b" position={[4, -5, 3]} scale={[8, 2, 1]} rotation-x={-Math.PI / 2} />
-        <Lightformer form="rect" intensity={1.6} color="#22d3ee" position={[0, -6, 2]} scale={[12, 2, 1]} rotation-x={-Math.PI / 2} />
+        <Lightformer form="rect" intensity={3} color="#3d74e0" position={[4, -5, 3]} scale={[8, 2, 1]} rotation-x={-Math.PI / 2} />
+        <Lightformer form="rect" intensity={1.6} color="#1558c9" position={[0, -6, 2]} scale={[12, 2, 1]} rotation-x={-Math.PI / 2} />
       </Environment>
-      <directionalLight position={[-300, 400, 900]} intensity={0.35} color="#bff6ff" />
-      <directionalLight position={[500, -200, 700]} intensity={0.2} color="#f59e0b" />
+      <directionalLight position={[-300, 400, 900]} intensity={0.35} color="#c5d4f2" />
+      <directionalLight position={[500, -200, 700]} intensity={0.2} color="#3d74e0" />
       <Motes q={q} kit={kit} still={reduced} />
       {specs.map((spec, i) => (
         <Badge key={spec.id} spec={spec} index={i} store={store} kit={kit} still={reduced} />
@@ -164,7 +164,7 @@ export default function CredentialsStage({ specs, store, paused, reduced, pin, o
       camera={{ fov: FOV, near: 100, far: 9000, position: [0, 0, 2000] }}
       gl={{ antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false }}
       onCreated={({ gl }) => {
-        gl.setClearColor('#07080a');
+        gl.setClearColor('#030407');
         gl.domElement.addEventListener('webglcontextlost', (event) => {
           event.preventDefault();
           onLost();

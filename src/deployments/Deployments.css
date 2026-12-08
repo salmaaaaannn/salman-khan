@@ -215,11 +215,9 @@
   letter-spacing: -0.048em;
   font-weight: var(--w-semibold);
   padding-bottom: 0.06em;
-  background: linear-gradient(176deg, var(--t-1) 30%, color-mix(in srgb, var(--cyan-400) 62%, var(--t-1)) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--t-1);
   text-wrap: balance;
 }
 

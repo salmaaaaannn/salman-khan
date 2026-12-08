@@ -3,11 +3,11 @@ import { AdditiveBlending, Color, ShaderMaterial, Vector3 } from 'three';
 import type { Tone } from '../domains';
 
 export const COLORS: Readonly<Record<Tone, { readonly base: Color; readonly hot: Color; readonly css: string }>> = {
-  cyan: { base: new Color('#22d3ee'), hot: new Color('#67e8f9'), css: '#22d3ee' },
-  amber: { base: new Color('#f59e0b'), hot: new Color('#fbbf24'), css: '#f59e0b' },
+  cyan: { base: new Color('#1558c9'), hot: new Color('#8eb4f0'), css: '#1558c9' },
+  amber: { base: new Color('#3d74e0'), hot: new Color('#8eb4f0'), css: '#3d74e0' },
 };
 
-export const BG = '#07080a';
+export const BG = '#030407';
 
 /**
  * Everything the frame loop shares between components. One object per stage instance, mutated in place: React never

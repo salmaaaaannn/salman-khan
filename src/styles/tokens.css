@@ -4,35 +4,36 @@
  * Breakpoints (768 / 1024 / 1280) are mirrored by hand in src/config.ts; media queries cannot read custom properties.
  */
 :root {
-  /* Graphite base ramp: neutral, slightly cool, never blue */
-  --g-0: #0b0c0e; /* page background */
-  --g-1: #121417; /* cards, panels, boot screen, palette */
-  --g-2: #191c20; /* raised: card hover, highlighted row */
-  --g-3: #22262b; /* inset: chip background, neutral badge */
-  --g-4: #2c3137; /* strong hairline, divider on raised surfaces */
+  /* Midnight black ramp. One cool neutral, lifted only enough to separate surfaces. */
+  --g-0: #030407; /* page background */
+  --g-1: #0b0e14; /* cards, panels, boot screen, palette */
+  --g-2: #121722; /* raised: card hover, highlighted row */
+  --g-3: #1a2130; /* inset: chip background, neutral badge */
+  --g-4: #243044; /* strong hairline, divider on raised surfaces */
 
   /* Text ramp. --t-3 is the floor; never add a dimmer text token */
-  --t-1: #eceef0; /* headings, emphasised body, quote text */
-  --t-2: #a9b0b8; /* body paragraphs, descriptions */
-  --t-3: #8a929c; /* mono captions, eyebrows, hints */
+  --t-1: #f4f6f8; /* headings, emphasised body, quote text */
+  --t-2: #b7c0cc; /* body paragraphs, descriptions */
+  --t-3: #8b96a6; /* mono captions, eyebrows, hints */
+  --on-accent: #ffffff;
 
-  /* Cyan: structure (lines, edges, borders, diagrams, data, controls) */
-  --cyan-400: #67e8f9; /* cyan as text */
-  --cyan-500: #22d3ee; /* lines, strokes, primary button fill */
-  --cyan-600: #0891b2; /* control borders, subdued strokes */
+  /* Electric cobalt: the only accent. Lighter step is for text on midnight. */
+  --cyan-400: #8eb4f0; /* accent as text */
+  --cyan-500: #1558c9; /* lines, strokes, primary button fill */
+  --cyan-600: #0e4296; /* control borders, subdued strokes */
 
-  /* Amber: agent activity ONLY (live badges, live dots, packets, "[ run]") */
-  --amber-400: #fbbf24; /* amber as text */
-  --amber-500: #f59e0b; /* packets, live dots */
-  --amber-600: #d97706; /* packet trail, dim */
+  /* Activity uses a lighter cobalt, never a second hue. */
+  --amber-400: #b9cff5;
+  --amber-500: #3d74e0;
+  --amber-600: #1558c9;
 
   /* Lines and fills (alpha, decoration only) */
   --line-1: rgba(255, 255, 255, 0.08); /* hairline card borders, dividers */
-  --line-2: rgba(34, 211, 238, 0.25); /* cyan structural lines */
-  --line-3: rgba(34, 211, 238, 0.45); /* cyan line, highlighted / hover */
-  --line-amber: rgba(245, 158, 11, 0.35); /* live badge border */
-  --fill-cyan: rgba(34, 211, 238, 0.1); /* chip background, secondary button hover */
-  --fill-amber: rgba(245, 158, 11, 0.14); /* live badge background */
+  --line-2: rgba(21, 88, 201, 0.35);
+  --line-3: rgba(21, 88, 201, 0.6);
+  --line-amber: rgba(61, 116, 224, 0.45);
+  --fill-cyan: rgba(21, 88, 201, 0.14);
+  --fill-amber: rgba(61, 116, 224, 0.16);
   --grid-minor: rgba(255, 255, 255, 0.035);
   --grid-major: rgba(255, 255, 255, 0.06);
   --shadow-float: rgba(0, 0, 0, 0.6); /* palette and mobile menu only */
@@ -105,11 +106,11 @@
   --gutter: 20px; /* 32 from 768, 48 from 1280 */
   --grid-gap: var(--s-5); /* 24 from 768, 32 from 1280 */
   --container: 1280px;
-  --header-h: 56px;
+  --header-h: 64px;
   --tap: 44px; /* minimum interactive size on touch (NFR-20) */
-  --r-1: 4px;
-  --r-2: 8px;
-  --r-3: 12px;
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 14px;
   --r-pill: 999px;
   --hairline: 1px solid var(--line-1);
   --rule: 1px solid var(--line-2);

@@ -33,7 +33,7 @@ void main() {
   vec3 col = uBase;
   float minor = grid(p, 40.0, 1.0);
   float major = grid(p, 200.0, 1.4);
-  vec3 cyan = vec3(0.016, 0.62, 0.82);
+  vec3 cyan = vec3(0.08, 0.35, 0.79);
   // Lines fade toward the edges of the vault so it dissolves into the page.
   vec2 e = abs(vUv - 0.5) * 2.0;
   float edge = 1.0 - smoothstep(0.55, 1.0, max(e.x * 0.9, e.y));
@@ -42,7 +42,7 @@ void main() {
   float d = length((p - uHero) / vec2(520.0, 420.0));
   col += cyan * 0.045 * exp(-d * d * 1.6);
   float wd = length((p - vec2(uSize.x * 0.92, uSize.y * 0.18)) / vec2(420.0, 360.0));
-  col += vec3(0.9, 0.35, 0.02) * 0.012 * exp(-wd * wd * 1.4);
+  col += vec3(0.24, 0.45, 0.88) * 0.012 * exp(-wd * wd * 1.4);
   // A slow band of light travelling down the grid.
   float band = exp(-pow((fract(vUv.y * 0.6 - uTime * 0.025) - 0.5) * 7.0, 2.0));
   col += cyan * major * band * 0.05 * edge;
@@ -58,7 +58,7 @@ export function GridWall({ store, still }: { store: VaultStore; still: boolean }
       new ShaderMaterial({
         uniforms: {
           uSize: { value: [1, 1] },
-          uBase: { value: new Color('#07080a') },
+          uBase: { value: new Color('#030407') },
           uHero: { value: [0, 0] },
           uTime: { value: 0 },
         },
@@ -121,7 +121,7 @@ export function Motes({ q, kit, still }: { q: Quality; kit: Kit; still: boolean 
     }
     attr.needsUpdate = true;
   });
-  const color = useMemo(() => hdr('#67e8f9', 1.6), []);
+  const color = useMemo(() => hdr('#8eb4f0', 1.6), []);
   return (
     <points ref={ref} geometry={geometry} frustumCulled={false}>
       <pointsMaterial

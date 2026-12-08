@@ -42,26 +42,14 @@
   color: var(--t-2);
 }
 
-/* Four L-shaped ticks outside the panel corners, drawn with two pseudo-elements and four gradients each */
+/* Corner marks used to paint outside the box. The class stays so markup is unchanged; it no longer draws. */
 .corner-ticks {
   position: relative;
 }
 
 .corner-ticks::before,
 .corner-ticks::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--cyan-500), var(--cyan-500)) top left / var(--tick) 1px no-repeat,
-    linear-gradient(var(--cyan-500), var(--cyan-500)) top left / 1px var(--tick) no-repeat,
-    linear-gradient(var(--cyan-500), var(--cyan-500)) top right / var(--tick) 1px no-repeat,
-    linear-gradient(var(--cyan-500), var(--cyan-500)) top right / 1px var(--tick) no-repeat;
-}
-
-.corner-ticks::after {
-  transform: scaleY(-1);
+  content: none;
 }
 
 .visually-hidden {

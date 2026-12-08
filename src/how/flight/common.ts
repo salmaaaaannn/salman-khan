@@ -27,17 +27,17 @@ export const range = (v: number, a: number, b: number): number => Math.min(1, Ma
 
 /** Palette. HDR multipliers above 1 are what the bloom picks up. */
 export const COLORS = {
-  cyan: new Color('#22d3ee'),
-  cyanHi: new Color('#67e8f9'),
-  cyanDeep: new Color('#0891b2'),
-  amber: new Color('#f59e0b'),
-  amberHi: new Color('#fbbf24'),
+  cyan: new Color('#1558c9'),
+  cyanHi: new Color('#8eb4f0'),
+  cyanDeep: new Color('#0e4296'),
+  amber: new Color('#3d74e0'),
+  amberHi: new Color('#8eb4f0'),
   white: new Color('#ffffff'),
   ink: new Color('#0b1a20'),
   graphite: new Color('#191c20'),
 } as const;
 
-export const BG = '#07080a';
+export const BG = '#030407';
 
 export interface Density {
   /** Multiplier on instance counts. */

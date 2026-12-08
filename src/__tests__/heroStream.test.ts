@@ -91,7 +91,7 @@ describe('hero copy', () => {
     expect(lineToText({ tag: 'qa', text: 'coverage gate', ok: true })).toBe('qa: coverage gate, passed');
   });
 
-  it('keeps the eyebrow to the ask', () => {
-    expect(EYEBROW).toBe('OPEN TO FORWARD DEPLOYED ENGINEER ROLES');
+  it('keeps the eyebrow to the role and location', () => {
+    expect(EYEBROW).toBe('AI ENGINEER & FULL-STACK DEVELOPER · MUMBAI, INDIA');
   });
 });

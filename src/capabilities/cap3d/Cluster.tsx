@@ -39,7 +39,7 @@ function shapeGeometry(shape: Shape): BufferGeometry {
   }
 }
 
-const SOLID: Readonly<Record<DomainLook['tone'], string>> = { cyan: '#0a2a31', amber: '#2d1c05' };
+const SOLID: Readonly<Record<DomainLook['tone'], string>> = { cyan: '#0c1830', amber: '#12203a' };
 
 export interface ClusterProps {
   readonly index: number;

@@ -12,18 +12,30 @@ describe('readable console (step 1)', () => {
     expect(h1s[0]).toHaveTextContent(content.meta.name);
   });
 
-  it('renders the four flagship deployment bays in order', () => {
+  it('renders the eight featured projects in order', () => {
     render(<App />);
-    const titles = ['TravelDesk', 'HRMS', 'Cloud Commerce', 'AI To Com'];
+    const titles = [
+      'NURA AI',
+      'Royals ScoutIQ',
+      '2D Metaverse',
+      'CyberDome',
+      'EvoCity Nexus',
+      'CyberShield-X',
+      'AI Fitness Tracker',
+      'SmartWrite',
+    ];
     for (const title of titles) {
       expect(screen.getByRole('heading', { level: 3, name: new RegExp(`^${title}`) })).toBeInTheDocument();
     }
-    expect(screen.queryByRole('heading', { level: 3, name: /BSS/ })).toBeNull();
   });
 
-  it('renders the five testimonial authors', () => {
+  it('renders the three hackathon first-rank achievements', () => {
     render(<App />);
-    for (const name of ['Ankita Mahapatra', 'Abdulhamid Imam', 'Kaushal Parmar', 'Rohit Sharma', 'Sachin Sahni']) {
+    for (const name of [
+      '1st Rank — Jai Hind College Hackathon 2026',
+      '1st Rank — KC College Hackathon 2026',
+      '1st Rank — Kirti College Hackathon 2026',
+    ]) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
   });
@@ -32,7 +44,6 @@ describe('readable console (step 1)', () => {
     render(<App />);
     // Letters only, lower case, so spacing, punctuation and case tricks cannot hide a name.
     const text = (document.body.textContent ?? '').normalize('NFKD').toLowerCase().replace(/[^a-z]/g, '');
-    // Built by reversing, so the forbidden strings never appear in source (the launch gate scans tests too).
     const rev = (reversed: string) => [...reversed].reverse().join('');
     const vendor = rev('gnortSelpoeP').toLowerCase();
     const author = rev('ahniSahbA').toLowerCase();
@@ -70,9 +81,9 @@ describe('readable console (step 1)', () => {
     expect(container.querySelectorAll('.stepper-list > li')).toHaveLength(7);
   });
 
-  it('gives each bay its own component index and no proposed banner now that the service names are confirmed', () => {
+  it('gives each project bay its own component index', () => {
     render(<App />);
-    expect(screen.getAllByRole('toolbar')).toHaveLength(4);
+    expect(screen.getAllByRole('toolbar')).toHaveLength(8);
     expect(screen.queryByRole('note')).toBeNull();
   });
 

@@ -277,8 +277,8 @@ export function Floor({ y, centre, opacity }: { y: number; centre: readonly [num
       uTime: { value: 0 },
       uOpacity: { value: 0 },
       uCenter: { value: new Vector2(0, 0) },
-      uCyan: { value: new Color('#22d3ee') },
-      uAmber: { value: new Color('#f59e0b') },
+      uCyan: { value: new Color('#1558c9') },
+      uAmber: { value: new Color('#3d74e0') },
     }),
     [],
   );
@@ -331,10 +331,10 @@ export function Gyro({ spec, frozen }: { spec: SceneSpec; frozen: boolean }) {
   return (
     <group position={core.pos as unknown as [number, number, number]}>
       <group ref={a} scale={1.55}>
-        <Line points={pts} color="#67e8f9" lineWidth={1.1} transparent opacity={0.55} depthWrite={false} />
+        <Line points={pts} color="#8eb4f0" lineWidth={1.1} transparent opacity={0.55} depthWrite={false} />
       </group>
       <group ref={b} scale={1.9}>
-        <Line points={pts} color="#22d3ee" lineWidth={1} transparent opacity={0.35} depthWrite={false} dashed dashSize={0.1} gapSize={0.12} />
+        <Line points={pts} color="#1558c9" lineWidth={1} transparent opacity={0.35} depthWrite={false} dashed dashSize={0.1} gapSize={0.12} />
       </group>
     </group>
   );
@@ -345,7 +345,7 @@ export function BusLoop({ spec, frozen, opacity }: { spec: SceneSpec; frozen: bo
   const bus = spec.nodes.find((n) => n.kind === 'bus');
   const refs = useRef<(Mesh | null)[]>([]);
   const t = useRef(0.3);
-  const mat = useMemo(() => new MeshBasicMaterial({ color: new Color('#f59e0b').multiplyScalar(2.4), toneMapped: false, transparent: true, opacity: 0 }), []);
+  const mat = useMemo(() => new MeshBasicMaterial({ color: new Color('#3d74e0').multiplyScalar(2.4), toneMapped: false, transparent: true, opacity: 0 }), []);
   useEffect(() => () => mat.dispose(), [mat]);
   useFrame((_, dt) => {
     if (!bus) return;
@@ -379,7 +379,7 @@ export function Waves({ spec, frozen, opacity }: { spec: SceneSpec; frozen: bool
         .filter((x): x is { node: SceneNode; mode: number } => x.node !== undefined)
         .map((x) => ({
           ...x,
-          uniforms: { uTime: { value: 0 }, uOpacity: { value: 0 }, uMode: { value: x.mode }, uColor: { value: new Color(x.mode === 0 ? '#67e8f9' : '#22d3ee') } },
+          uniforms: { uTime: { value: 0 }, uOpacity: { value: 0 }, uMode: { value: x.mode }, uColor: { value: new Color(x.mode === 0 ? '#8eb4f0' : '#1558c9') } },
         })),
     [spec],
   );

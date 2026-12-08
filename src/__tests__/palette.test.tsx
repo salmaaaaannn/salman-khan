@@ -47,7 +47,7 @@ describe('palette logic', () => {
   it('filters case- and accent-insensitively; empty query keeps all', () => {
     expect(filterCommands(commands, '').length).toBe(11);
     expect(filterCommands(commands, 'RESUME').map((c) => c.id)).toEqual(['resume']);
-    expect(filterCommands(commands, '  deploy ').map((c) => c.id)).toEqual(['goto-deployments']);
+    expect(filterCommands(commands, '  proj ').map((c) => c.id)).toEqual(['goto-deployments']);
     expect(filterCommands(commands, 'zzz')).toEqual([]);
   });
 

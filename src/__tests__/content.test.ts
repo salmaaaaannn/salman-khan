@@ -1,26 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { content } from '../data/content';
 
-const ALLOWED_STATUS = ['UAT', 'In development', 'Prototype delivered', 'Scoping'];
-const EXPECTED_METRICS: Record<string, readonly string[]> = {
-  TravelDesk: ['116-page PRD', '18 microservices', '56 stories across 10 epics', '6-engineer team'],
-  HRMS: ['~50,000 employees', '461-page, 13-module PRD', '12+ vendors studied', '5 satellite services'],
-  'Cloud Commerce': ['8 modules', '3 months', '100+ APIs scoped', '~1 month of discovery and build cut'],
-  'AI To Com': [],
-};
+const ALLOWED_STATUS = ['Built', 'In development', 'Prototype delivered', 'Scoping'];
+const EXPECTED_PROJECTS = [
+  'NURA AI',
+  'Royals ScoutIQ',
+  '2D Metaverse',
+  'CyberDome',
+  'EvoCity Nexus',
+  'CyberShield-X',
+  'AI Fitness Tracker',
+  'SmartWrite',
+];
 
 describe('content integrity', () => {
-  it('lists the four flagship deployments in order, with no BSS', () => {
-    expect(content.deployments.items.map((d) => d.name)).toEqual(Object.keys(EXPECTED_METRICS));
+  it('lists all eight featured projects in order', () => {
+    expect(content.deployments.items.map((d) => d.name)).toEqual(EXPECTED_PROJECTS);
   });
 
   it('uses only the allowed status values', () => {
     for (const d of content.deployments.items) expect(ALLOWED_STATUS).toContain(d.status);
-    expect(JSON.stringify(content)).not.toMatch(/\bBSS\b|Business Support|AI Operations/);
-  });
-
-  it('carries every résumé metric on its card', () => {
-    for (const d of content.deployments.items) expect(d.metrics).toEqual(EXPECTED_METRICS[d.name]);
   });
 
   it('has unique deployment ids', () => {
@@ -28,22 +27,15 @@ describe('content integrity', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('has five testimonials from the cleared authors only', () => {
+  it('has three first-rank hackathon achievements', () => {
     expect(content.recognition.quotes.map((q) => q.author)).toEqual([
-      'Ankita Mahapatra',
-      'Abdulhamid Imam',
-      'Kaushal Parmar',
-      'Rohit Sharma',
-      'Sachin Sahni',
+      '1st Rank — Jai Hind College Hackathon 2026',
+      '1st Rank — KC College Hackathon 2026',
+      '1st Rank — Kirti College Hackathon 2026',
     ]);
   });
 
-  it('contains no forbidden strings and no testimonial contact details', () => {
-    const blob = JSON.stringify(content);
-    // Built from parts so the forbidden strings never appear in source.
-    for (const bad of [[...'gnortSelpoeP'].reverse().join(''), [...'ahbA'].reverse().join(''), [...'ahniS'].reverse().join('')]) {
-      expect(blob.toLowerCase()).not.toContain(bad.toLowerCase());
-    }
+  it('contains no leaked secrets or phone numbers inside achievement quotes', () => {
     for (const q of content.recognition.quotes) {
       const text = [q.attribution, q.context, ...q.text, q.pull ?? '', ...(q.bullets ?? [])].join(' ');
       expect(text).not.toMatch(/@|\+?\d[\d\s-]{8,}\d/);

@@ -17,21 +17,5 @@
 }
 
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
-  background-size:
-    var(--grid-cell) var(--grid-cell),
-    var(--grid-cell) var(--grid-cell),
-    var(--grid-cell-major) var(--grid-cell-major),
-    var(--grid-cell-major) var(--grid-cell-major);
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, var(--mask-solid) 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, var(--mask-solid) 30%, transparent 100%);
+  content: none;
 }

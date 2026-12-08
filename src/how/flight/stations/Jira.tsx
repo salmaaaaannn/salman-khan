@@ -70,7 +70,7 @@ export function Jira({ stage }: Props) {
   const headers = useMemo(
     () =>
       Array.from({ length: epics }, (_, c) =>
-        new MeshBasicMaterial({ map: labelTexture({ text: `E${String(c + 1).padStart(2, '0')}`, color: '#fbbf24', aspect: 3, plate: 'rgba(5,9,12,0.9)' }), transparent: true, depthTest: false, opacity: 0, toneMapped: false, fog: true }),
+        new MeshBasicMaterial({ map: labelTexture({ text: `E${String(c + 1).padStart(2, '0')}`, color: '#8eb4f0', aspect: 3, plate: 'rgba(5,9,12,0.9)' }), transparent: true, depthTest: false, opacity: 0, toneMapped: false, fog: true }),
       ),
     [epics],
   );
@@ -79,7 +79,7 @@ export function Jira({ stage }: Props) {
     [source, ready],
   );
   const epicMat = useMemo(
-    () => new MeshBasicMaterial({ map: metricTexture(String(epics), 'epics', '#fbbf24'), transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: true }),
+    () => new MeshBasicMaterial({ map: metricTexture(String(epics), 'epics', '#8eb4f0'), transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: true }),
     [epics],
   );
   useEffect(
@@ -103,7 +103,7 @@ export function Jira({ stage }: Props) {
       }),
     [epics],
   );
-  const gray = useMemo(() => new Color('#3b6a75'), []);
+  const gray = useMemo(() => new Color('#243656'), []);
 
   const m4 = useMemo(() => new Matrix4(), []);
   const q = useMemo(() => new Quaternion(), []);

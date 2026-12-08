@@ -104,7 +104,7 @@ export function Backdrop({ state, stars }: { readonly state: StageState; readonl
         <lineBasicMaterial color={COLORS.cyan.base} transparent opacity={0.13} toneMapped={false} />
       </lineSegments>
       <points ref={field} geometry={sky}>
-        <pointsMaterial color="#9fb6c4" size={1.6} sizeAttenuation={false} transparent opacity={0.55} depthWrite={false} />
+        <pointsMaterial color="#9aa8bc" size={1.6} sizeAttenuation={false} transparent opacity={0.55} depthWrite={false} />
       </points>
     </>
   );

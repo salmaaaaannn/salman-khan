@@ -95,7 +95,7 @@ function Gate({ i }: { i: number }) {
       dummy.updateMatrix();
       m4.copy(dummy.matrix);
       m.setMatrixAt(k, m4);
-      m.setColorAt(k, col.set('#1b3a44'));
+      m.setColorAt(k, col.set('#121c30'));
     }
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
@@ -108,9 +108,9 @@ function Gate({ i }: { i: number }) {
     const m = checks.current;
     if (m) {
       for (let k = 0; k < CHECKS; k += 1) {
-        if (k < lit) col.set('#d8fbff').multiplyScalar(2.4);
+        if (k < lit) col.set('#d5e3f8').multiplyScalar(2.4);
         else if (k === lit && L > 0 && L < 1) col.copy(COLORS.amberHi).multiplyScalar(3);
-        else col.set('#1b3a44');
+        else col.set('#121c30');
         m.setColorAt(k, col);
       }
       if (m.instanceColor) m.instanceColor.needsUpdate = true;

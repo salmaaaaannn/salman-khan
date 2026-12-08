@@ -14,7 +14,7 @@ A=People; B=Strong
 C=Abha; D=Sinha
 H=letshackit; N=netlify
 OLDHOST="${H}\.${N}\.app"
-RESUME=Harshal_Saraogi_Resume.pdf   # the one file exempt from the scan (A-PRD-1)
+RESUME=Salman_Khan_Resume.pdf   # the one file exempt from the scan (A-PRD-1)
 # Secret / tracker scan: specific tokens, not the bare word "analytics" (the resume legitimately lists Google Analytics 360).
 SECRETS='api[_-]?key|token=|@vercel/analytics|vercel-analytics|googletagmanager|google-analytics\.com|gtag\(|plausible\.io|mixpanel|segment\.com/analytics|AKIA[0-9A-Z]{16}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{30,}|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----'
 

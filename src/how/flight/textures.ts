@@ -7,9 +7,9 @@ import { CanvasTexture, LinearMipmapLinearFilter, SRGBColorSpace } from 'three';
 const cache = new Map<string, CanvasTexture>();
 
 const MONO = '"Geist Mono", ui-monospace, Menlo, Consolas, monospace';
-const CYAN = '#22d3ee';
-const CYAN_HI = '#67e8f9';
-const AMBER = '#fbbf24';
+const CYAN = '#1558c9';
+const CYAN_HI = '#8eb4f0';
+const AMBER = '#8eb4f0';
 const INK = '#eceef0';
 const DIM = '#8a929c';
 
@@ -141,7 +141,7 @@ export function screenTexture(kind: ScreenKind): CanvasTexture {
   return canvasTexture(`screen|${kind}`, w, h, (g) => {
     g.lineWidth = 2.5;
     g.strokeStyle = CYAN;
-    g.fillStyle = 'rgba(34,211,238,0.14)';
+    g.fillStyle = 'rgba(21,88,201,0.14)';
     const pad = 22;
     // title strip
     g.fillStyle = DIM;
@@ -149,7 +149,7 @@ export function screenTexture(kind: ScreenKind): CanvasTexture {
     g.textBaseline = 'middle';
     g.textAlign = 'left';
     g.fillText(SCREEN_TITLES[kind], pad, 26);
-    g.strokeStyle = 'rgba(34,211,238,0.55)';
+    g.strokeStyle = 'rgba(21,88,201,0.55)';
     g.beginPath();
     g.moveTo(pad, 48);
     g.lineTo(w - pad, 48);
@@ -266,7 +266,7 @@ export function coverTexture(title: string, sub: string, pages: string): CanvasT
   return canvasTexture(`cover|${title}|${sub}|${pages}`, 400, 560, (g, w, h) => {
     g.fillStyle = '#0b1a20';
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(34,211,238,0.8)';
+    g.strokeStyle = 'rgba(21,88,201,0.8)';
     g.lineWidth = 3;
     g.strokeRect(10, 10, w - 20, h - 20);
     g.fillStyle = AMBER;
@@ -297,13 +297,13 @@ export function windowTexture(title: string): CanvasTexture {
   return canvasTexture(`window|${title}`, 1024, 640, (g, w) => {
     g.fillStyle = 'rgba(8,16,20,0.9)';
     g.fillRect(0, 0, w, 64);
-    g.strokeStyle = 'rgba(34,211,238,0.5)';
+    g.strokeStyle = 'rgba(21,88,201,0.5)';
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(0, 64);
     g.lineTo(w, 64);
     g.stroke();
-    ['#fbbf24', '#67e8f9', '#22d3ee'].forEach((c, i) => {
+    ['#8eb4f0', '#8eb4f0', '#1558c9'].forEach((c, i) => {
       g.fillStyle = c;
       g.beginPath();
       g.arc(40 + i * 34, 32, 9, 0, Math.PI * 2);
@@ -313,7 +313,7 @@ export function windowTexture(title: string): CanvasTexture {
     g.font = `500 26px ${MONO}`;
     g.textBaseline = 'middle';
     g.fillText(title, 170, 33);
-    g.strokeStyle = 'rgba(34,211,238,0.22)';
+    g.strokeStyle = 'rgba(21,88,201,0.22)';
     for (let i = 0; i < 5; i += 1) {
       g.beginPath();
       g.moveTo(0, 150 + i * 100);
@@ -326,7 +326,7 @@ export function windowTexture(title: string): CanvasTexture {
 /** One module tile of the prototype: its number, its name, and a tiny line glyph. */
 export function tileTexture(n: number, name: string): CanvasTexture {
   return canvasTexture(`tile|${n}|${name}`, 256, 256, (g, w, h) => {
-    g.fillStyle = 'rgba(34,211,238,0.12)';
+    g.fillStyle = 'rgba(21,88,201,0.12)';
     rr(g, 6, 6, w - 12, h - 12, 28);
     g.fill();
     g.strokeStyle = 'rgba(103,232,249,0.9)';
@@ -397,7 +397,7 @@ export function tagTexture(text: string, tone: 'cyan' | 'amber' = 'cyan', aspect
     text,
     color: tone === 'amber' ? AMBER : CYAN_HI,
     plate: 'rgba(5,9,12,0.93)',
-    edge: tone === 'amber' ? 'rgba(245,158,11,0.7)' : 'rgba(34,211,238,0.55)',
+    edge: tone === 'amber' ? 'rgba(61,116,224,0.7)' : 'rgba(21,88,201,0.55)',
   });
 }
 
@@ -424,10 +424,10 @@ function wrapLines(g: CanvasRenderingContext2D, text: string, width: number, max
  */
 export function specCardTexture(label: string, figure: string, caption: string, tone: 'cyan' | 'amber' = 'cyan'): CanvasTexture {
   return canvasTexture(`spec|${label}|${figure}|${caption}|${tone}`, 576, 324, (g, w, h) => {
-    const edge = tone === 'amber' ? '#f59e0b' : '#22d3ee';
+    const edge = tone === 'amber' ? '#3d74e0' : '#1558c9';
     g.fillStyle = 'rgba(5,9,12,0.96)';
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = tone === 'amber' ? 'rgba(245,158,11,0.45)' : 'rgba(34,211,238,0.4)';
+    g.strokeStyle = tone === 'amber' ? 'rgba(61,116,224,0.45)' : 'rgba(21,88,201,0.4)';
     g.lineWidth = 2;
     g.strokeRect(1, 1, w - 2, h - 2);
     g.strokeStyle = edge;

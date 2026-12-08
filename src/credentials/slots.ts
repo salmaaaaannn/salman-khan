@@ -27,14 +27,15 @@ export interface BadgeSpec {
 type Known = Omit<BadgeSpec, 'id' | 'ring'>;
 
 const SPECS: Readonly<Record<string, Known>> = {
-  pgp: { kind: 'hero', emblem: 'lattice', metal: 'steel', top: 'PG PROGRAM · AI / ML', word: 'IIIT-B', sub: 'IIIT BANGALORE' },
-  bca: { kind: 'stone', emblem: 'cube', metal: 'steel', top: 'DEGREE · NOIDA', word: 'BCA', sub: 'COMPUTER APPLICATIONS' },
-  'google-pm': { kind: 'cert', emblem: 'gantt', metal: 'gold', top: 'CERTIFICATE', word: 'GOOGLE', sub: 'PROJECT MGMT' },
-  'ibm-python': { kind: 'cert', emblem: 'nodes', metal: 'steel', top: 'CERTIFICATE', word: 'IBM', sub: 'PYTHON · DATA SCI' },
-  'niit-cloud': { kind: 'cert', emblem: 'cloud', metal: 'gold', top: 'CERTIFICATE', word: 'NIIT', sub: 'CLOUD COMPUTING' },
-  iso27001: { kind: 'cert', emblem: 'shield', metal: 'steel', top: 'CERTIFICATE', word: 'ISO 27001', sub: 'SKILLFRONT' },
-  ga360: { kind: 'cert', emblem: 'orbit', metal: 'gold', top: 'CERTIFICATE', word: 'GA360', sub: 'GOOGLE ANALYTICS' },
-  'blue-brain': { kind: 'paper', emblem: 'page', metal: 'gold', top: 'ABS JOURNAL', word: 'BLUE BRAIN', sub: 'THE STIMULATION ALGORITHM' },
+  mca: { kind: 'hero', emblem: 'lattice', metal: 'steel', top: 'POSTGRADUATE · MUMBAI', word: 'MCA', sub: 'K J SOMAIYA INSTITUTE' },
+  'bsc-it': { kind: 'stone', emblem: 'cube', metal: 'steel', top: 'DEGREE · MUMBAI', word: 'B.SC IT', sub: 'HSNC UNIVERSITY' },
+  'ibm-vector-rag': { kind: 'cert', emblem: 'nodes', metal: 'gold', top: 'CERTIFICATE · IBM', word: 'VECTOR RAG', sub: 'VECTOR DATABASES' },
+  'ibm-rag-apps': { kind: 'cert', emblem: 'orbit', metal: 'steel', top: 'CERTIFICATE · IBM', word: 'RAG APPS', sub: 'COURSERA' },
+  'duke-mlops': { kind: 'cert', emblem: 'gantt', metal: 'gold', top: 'CERTIFICATE · DUKE', word: 'MLOPS', sub: 'PYTHON ESSENTIALS' },
+  'ibm-genai': { kind: 'cert', emblem: 'cloud', metal: 'steel', top: 'CERTIFICATE · IBM', word: 'GEN AI', sub: 'GENERATIVE AI APPS' },
+  'harvard-cs50-ai': { kind: 'cert', emblem: 'lattice', metal: 'gold', top: 'CERTIFICATE · HARVARDX', word: 'CS50 AI', sub: 'AI WITH PYTHON' },
+  'dlai-ml': { kind: 'cert', emblem: 'shield', metal: 'steel', top: 'SPECIALIZATION', word: 'ML SPEC', sub: 'DEEPLEARNING.AI' },
+  'meta-frontend': { kind: 'cert', emblem: 'cube', metal: 'gold', top: 'CERTIFICATE · META', word: 'FRONTEND', sub: 'FRONT-END DEV' },
 };
 
 export function specFor(id: string, issuer: string, title = ''): BadgeSpec {

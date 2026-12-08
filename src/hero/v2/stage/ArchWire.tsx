@@ -1,17 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { travelDeskArchitecture } from '../../../data/traveldesk-architecture';
+import { royalsScoutIqArchitecture } from '../../../data/projects-architecture';
 import { smoothstep, store } from '../store';
-
-/**
- * Rotating wireframe of the 18-service TravelDesk architecture: 1 front end, 1 gateway, 16 domain services, then the
- * integrations. Node ids and edges come from src/data/traveldesk-architecture.ts. Boxes are EdgesGeometry in cyan,
- * amber packets ride the real edges.
- *
- * Not mounted in the hero: the service city is the architecture there. Kept as a component for the Architecture
- * section, which can mount it in its own canvas and drive `store.progress` / `store.intro` itself.
- */
 
 interface Placed {
   id: string;
@@ -21,38 +12,23 @@ interface Placed {
 }
 
 function layout(): { nodes: Placed[]; edges: [THREE.Vector3, THREE.Vector3][] } {
-  const { nodes, edges } = travelDeskArchitecture;
+  const { nodes, edges } = royalsScoutIqArchitecture;
   const placed = new Map<string, Placed>();
-  const domain = nodes.filter((n) => n.kind === 'domain');
-  placed.set('gateway', { id: 'gateway', kind: 'gateway', pos: new THREE.Vector3(0, 0, 0), size: [0.5, 0.34, 0.5] });
-  placed.set('frontend', { id: 'frontend', kind: 'frontend', pos: new THREE.Vector3(0, 1.15, 0), size: [0.66, 0.26, 0.4] });
-  const angleOf = new Map<string, number>();
-  domain.forEach((n, i) => {
-    const a = (i / domain.length) * Math.PI * 2;
-    angleOf.set(n.id, a);
-    const r = 1.18;
+  const ring = nodes.filter((n) => n.kind !== 'gateway' && n.kind !== 'frontend');
+  const gw = nodes.find((n) => n.kind === 'gateway') ?? nodes[0]!;
+  const fe = nodes.find((n) => n.kind === 'frontend') ?? nodes[0]!;
+  placed.set(gw.id, { id: gw.id, kind: gw.kind, pos: new THREE.Vector3(0, 0, 0), size: [0.5, 0.34, 0.5] });
+  placed.set(fe.id, { id: fe.id, kind: fe.kind, pos: new THREE.Vector3(0, 1.15, 0), size: [0.66, 0.26, 0.4] });
+  ring.forEach((n, i) => {
+    const a = (i / Math.max(1, ring.length)) * Math.PI * 2;
+    const r = 1.25;
     placed.set(n.id, {
       id: n.id,
-      kind: 'domain',
+      kind: n.kind,
       pos: new THREE.Vector3(Math.cos(a) * r, i % 2 === 0 ? 0.3 : -0.3, Math.sin(a) * r),
-      size: [0.24, 0.24, 0.24],
+      size: [0.28, 0.28, 0.28],
     });
   });
-  const adapterFor: Record<string, string> = { hris: 'hris-adapter', quest2travel: 'vendor-adapter', sap: 'sap-adapter' };
-  nodes
-    .filter((n) => n.kind === 'integration' || n.kind === 'integration-phase2')
-    .forEach((n, i) => {
-      const adapter = adapterFor[n.id];
-      const a = adapter ? (angleOf.get(adapter) ?? 0) : (i * 2.4 + 0.5) % (Math.PI * 2);
-      const r = 2.05;
-      const phase2 = n.kind === 'integration-phase2';
-      placed.set(n.id, {
-        id: n.id,
-        kind: n.kind,
-        pos: new THREE.Vector3(Math.cos(a) * r, phase2 ? 0.75 : 0, Math.sin(a) * r),
-        size: phase2 ? [0.3, 0.2, 0.3] : [0.34, 0.34, 0.34],
-      });
-    });
   const segs: [THREE.Vector3, THREE.Vector3][] = [];
   for (const e of edges) {
     const a = placed.get(e.from);
@@ -86,7 +62,7 @@ const packetFrag = /* glsl */ `
     float d = length(c);
     float core = smoothstep(0.5, 0.0, d);
     float glow = pow(core, 2.4);
-    vec3 col = mix(vec3(1.0, 0.55, 0.05), vec3(1.0, 0.9, 0.55), pow(core, 6.0));
+    vec3 col = mix(vec3(0.08, 0.35, 0.79), vec3(0.62, 0.76, 0.95), pow(core, 6.0));
     gl_FragColor = vec4(col * (0.6 + 2.4 * glow), glow * vAlpha);
   }
 `;
@@ -177,7 +153,7 @@ export function ArchWire({ visible = true }: { visible?: boolean }) {
     <group ref={root} position={[0, BASE_Y, BASE_Z]}>
       <group ref={spin}>
         <lineSegments geometry={edgeGeo} renderOrder={3}>
-          <lineBasicMaterial ref={(m) => register(m, 0.42)} color={new THREE.Color('#22d3ee').multiplyScalar(1.5)} transparent toneMapped={false} fog={false} depthWrite={false} />
+          <lineBasicMaterial ref={(m) => register(m, 0.42)} color={new THREE.Color('#1558c9').multiplyScalar(1.5)} transparent toneMapped={false} fog={false} depthWrite={false} />
         </lineSegments>
         {nodes.map((n) => {
           const strong = n.kind === 'gateway' || n.kind === 'frontend';
@@ -187,7 +163,7 @@ export function ArchWire({ visible = true }: { visible?: boolean }) {
               <lineSegments geometry={boxEdges} renderOrder={3}>
                 <lineBasicMaterial
                   ref={(m) => register(m, strong ? 1 : ghost ? 0.4 : 0.8)}
-                  color={new THREE.Color(strong ? '#a5f3fc' : '#22d3ee').multiplyScalar(strong ? 2.2 : 1.6)}
+                  color={new THREE.Color(strong ? '#b9cff5' : '#1558c9').multiplyScalar(strong ? 2.2 : 1.6)}
                   transparent
                   toneMapped={false}
                   fog={false}
@@ -198,7 +174,7 @@ export function ArchWire({ visible = true }: { visible?: boolean }) {
                 <boxGeometry args={[1, 1, 1]} />
                 <meshBasicMaterial
                   ref={(m) => register(m, strong ? 0.2 : 0.09)}
-                  color="#0aa5c0"
+                  color="#0e4296"
                   transparent
                   toneMapped={false}
                   fog={false}
@@ -256,7 +232,7 @@ function Ring({
   return (
     <group ref={ref} rotation={[0.2, 0, 0]}>
       <lineLoop geometry={geo}>
-        <lineBasicMaterial ref={(m) => register(m, opacity)} color="#22d3ee" transparent toneMapped={false} fog={false} />
+        <lineBasicMaterial ref={(m) => register(m, opacity)} color="#1558c9" transparent toneMapped={false} fog={false} />
       </lineLoop>
     </group>
   );

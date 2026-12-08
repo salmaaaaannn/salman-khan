@@ -49,9 +49,9 @@ void main() {
   gl_FragColor = vec4(col * fade, 1.0);
 }`;
 
-const CYAN = new Color('#22d3ee');
-const AMBER = new Color('#f59e0b');
-const AMBER_HOT = new Color('#fbbf24');
+const CYAN = new Color('#1558c9');
+const AMBER = new Color('#3d74e0');
+const AMBER_HOT = new Color('#8eb4f0');
 
 function spineMaterial(from: number, to: number, base: Color, hot: Color, intensity: number, travel: number): ShaderMaterial {
   return new ShaderMaterial({
@@ -196,7 +196,7 @@ export function MonthTicks({ model }: { model: TimelineModel }) {
   return (
     <group>
       <instancedMesh ref={months} args={[monthGeo, undefined, count]} frustumCulled={false}>
-        <meshBasicMaterial color="#22d3ee" transparent opacity={0.4} toneMapped={false} depthWrite={false} />
+        <meshBasicMaterial color="#1558c9" transparent opacity={0.4} toneMapped={false} depthWrite={false} />
       </instancedMesh>
       <instancedMesh ref={years} args={[yearGeo, undefined, Math.max(1, model.years.length)]} frustumCulled={false}>
         <meshBasicMaterial color={[0.25, 1.15, 1.35]} transparent opacity={0.6} toneMapped={false} depthWrite={false} />

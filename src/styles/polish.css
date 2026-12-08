@@ -1,0 +1,267 @@
+/*
+ * Clean surface pass. Structure and section order stay as they are.
+ * This file loads last and removes HUD chrome that painted outside its box:
+ * corner ticks, fog, glow, scan grids, and full-viewport washes.
+ */
+
+.hv2,
+.ct-section,
+.rec-section,
+.hist-section,
+.cc,
+.cc__poster,
+.hv2__poster {
+  background: var(--bg);
+}
+
+.ct-section::before,
+.rec-section::before,
+.hist-section::before,
+.boot::before,
+.stage-card::before,
+.stage-card::after,
+.cc::before,
+.cc::after,
+.cap-card::before,
+.cap-card::after,
+.hv2__console::before,
+.hv2__console::after,
+.hv2__pane::before,
+.hv2__pane::after,
+.cred__poster::after,
+.portrait-card__sheen,
+.portrait-card__grain,
+.hv2__tick,
+.hv2__ruler,
+.hv2__reg {
+  content: none;
+  display: none;
+}
+
+.hv2__frame {
+  border-color: var(--line-1);
+}
+
+.hv2__scrim,
+.hv2__veil,
+.cc__scrim {
+  background: transparent;
+}
+
+.cc__poster,
+.hv2__poster,
+.dpl-stage__poster {
+  background: var(--bg);
+}
+
+.hv2__name {
+  filter: none;
+  text-transform: none;
+  letter-spacing: -0.04em;
+}
+
+.hv2__word--last {
+  color: var(--cyan-400);
+  -webkit-text-stroke: 0;
+}
+
+.hv2__tag span:last-child,
+.hv2__term-title,
+.hv2__term-foot b,
+.hv2__cell--live b,
+.hv2__caption b,
+.boot__display span {
+  color: var(--cyan-400);
+}
+
+.hv2__btn,
+.hv2__badge,
+.hv2__console,
+.hv2__pane,
+.hv2__caption,
+.stage-card,
+.cap-card,
+.quote-card,
+.ct-panel,
+.portrait-card__frame,
+.portrait-card__caption,
+.hist-index,
+.palette {
+  background: var(--surface);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-3);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.stage-card,
+.cap-card,
+.quote-card,
+.ct-panel,
+.hv2__console,
+.hv2__pane,
+.hv2__badge,
+.portrait-card__frame {
+  overflow: hidden;
+}
+
+.stage-card[data-active],
+.stage-card[data-selected],
+.cap-card:hover,
+.cap-card:focus-within {
+  border-color: var(--line-3);
+  box-shadow: none;
+}
+
+.hv2__btn {
+  border-radius: var(--r-2);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hv2__btn:hover {
+  color: var(--t-1);
+  border-color: var(--cyan-500);
+  background: var(--fill-cyan);
+}
+
+.hv2__badge-photo {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--cyan-500);
+}
+
+.hv2__badge-live,
+.hv2__dot--amber,
+.site-footer__dot,
+.how-tools__mark,
+.stage-panel__led[data-play],
+.hv2__caret {
+  box-shadow: none;
+}
+
+.hv2__bar {
+  background: rgba(3, 4, 7, 0.92);
+  border-top: 1px solid var(--line-1);
+}
+
+.ct-title__ch {
+  color: var(--t-1);
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.ct-email {
+  background-image: none;
+  border-bottom: 2px solid var(--cyan-500);
+}
+
+.ct-actions .ct-btn,
+.ct-actions .ct-btn--resume,
+.ct-actions .ct-btn--resume:hover {
+  background: var(--surface);
+  border: 1px solid var(--line-1);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ct-actions .ct-btn--resume {
+  background: var(--cyan-500);
+  border-color: var(--cyan-500);
+  color: var(--on-accent);
+}
+
+.ct-actions .ct-btn:hover {
+  border-color: var(--cyan-500);
+  background: var(--fill-cyan);
+}
+
+.ct-actions .ct-btn--resume:hover {
+  background: #1c66e0;
+  color: var(--on-accent);
+}
+
+.quote-card--featured {
+  box-shadow: none;
+}
+
+.quote-card--featured .quote-card__glyph,
+.cred__issuer,
+.cred--paper .cred__issuer,
+.cred__poster-main {
+  text-shadow: none;
+}
+
+.portrait-card__bg {
+  background: var(--g-2);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.portrait-card__img {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.pilot-badge {
+  box-shadow: none;
+}
+
+.pilot-badge__ring {
+  background: var(--cyan-500);
+  animation: none;
+}
+
+.cred__poster {
+  background: var(--surface);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-2);
+  clip-path: none;
+  filter: none;
+}
+
+.dpl-rail__pill,
+.dpl-stage__view {
+  background: var(--surface);
+  border: 1px solid var(--line-1);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.dpl-rail::before,
+.dpl-rail::after {
+  left: 0;
+  width: 100%;
+  background: var(--bg);
+}
+
+.vault__fx {
+  left: 0;
+  width: 100%;
+}
+
+.flight__panel[data-active] .stage-panel::before {
+  left: 0;
+  right: 0;
+  top: 0;
+  background: var(--cyan-500);
+  animation: none;
+}
+
+.stepper-wrap__packet::before,
+.stepper-wrap__fill,
+.stepper-wrap__packet,
+.tl3__list::after,
+.hist-index__bar,
+.hist-index__promo,
+.cc__legend li::before,
+.cc__legend li[data-tone="amber"]::before {
+  box-shadow: none;
+  filter: none;
+}
+
+.vault__label::after {
+  background: var(--line-1);
+}

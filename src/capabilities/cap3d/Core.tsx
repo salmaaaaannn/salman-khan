@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { Color, EdgesGeometry, IcosahedronGeometry, type Group, type Mesh, type ShaderMaterial } from 'three';
 import { COLORS, createAura, type StageState } from './scene';
 
-const HOT = new Color('#22d3ee').multiplyScalar(0.95);
+const HOT = new Color('#1558c9').multiplyScalar(0.95);
 const RING_RADII = [1.22, 1.5, 1.82] as const;
 
 /**
@@ -66,7 +66,7 @@ export function Core({ state, segments }: { readonly state: StageState; readonly
           </mesh>
         ))}
       </group>
-      <pointLight color="#22d3ee" intensity={26} distance={18} decay={2} />
+      <pointLight color="#1558c9" intensity={26} distance={18} decay={2} />
     </group>
   );
 }

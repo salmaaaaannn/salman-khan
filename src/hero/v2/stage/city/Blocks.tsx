@@ -28,7 +28,7 @@ function useGlass(): MeshStandardMaterial {
   const mat = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: new Color('#0d3a47'),
+        color: new Color('#0c1a33'),
         transparent: true,
         opacity: 0.34,
         // Matte on purpose: the scene's light probe has warm patches, and a polished face mirrors them as pink streaks.

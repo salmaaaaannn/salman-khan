@@ -77,7 +77,7 @@ export function makeFaceTexture(spec: FaceSpec): CanvasTexture {
       const y0 = canvas.height / 2 - h / 2;
       ctx.beginPath();
       ctx.roundRect(x0, y0, w, h, r);
-      ctx.fillStyle = 'rgba(7, 8, 10, 0.86)';
+      ctx.fillStyle = 'rgba(3, 4, 7, 0.86)';
       ctx.fill();
       ctx.lineWidth = Math.max(2, px * 0.05);
       ctx.strokeStyle = spec.subColor;

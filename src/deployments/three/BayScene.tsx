@@ -8,9 +8,9 @@ import { ROUTE_STYLE, TONES } from './style';
 import { createPacketSim } from './packets';
 import { centreOf, fitDistance, type Highlight, type SceneNode, type SceneSpec } from './spec';
 
-const AMBER = new Color('#f59e0b');
-const WHITE = new Color('#f2fdff');
-const AMBER_HOT = new Color('#f59e0b').multiplyScalar(2.6);
+const AMBER = new Color('#3d74e0');
+const WHITE = new Color('#e8eef8');
+const AMBER_HOT = new Color('#3d74e0').multiplyScalar(2.6);
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
@@ -51,7 +51,7 @@ function Dust({ count, scale, position }: { count: number; scale: [number, numbe
     mat.fragmentShader = mat.fragmentShader.replace('strength * vOpacity', 'max(strength, 0.0) * vOpacity');
     mat.needsUpdate = true;
   }, []);
-  return <Sparkles ref={ref} count={count} scale={scale} position={position} size={2.4} speed={0.25} opacity={0.6} color="#67e8f9" noise={0.5} />;
+  return <Sparkles ref={ref} count={count} scale={scale} position={position} size={2.4} speed={0.25} opacity={0.6} color="#8eb4f0" noise={0.5} />;
 }
 
 /** Camera distance that fits the extent at the current canvas shape, with a small dolly-in as the system assembles. */
@@ -313,11 +313,11 @@ export function BayScene({ spec, lit, open, progress, frameEl, pointerFine, redu
       <Rig spec={spec} progress={progress} reduced={reduced} />
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 6, 8]} intensity={1.5} color="#dff9ff" />
-      <pointLight position={[-12, 3, 6]} intensity={30} color="#22d3ee" distance={40} />
-      <pointLight position={[12, -3, 6]} intensity={20} color="#f59e0b" distance={40} />
+      <pointLight position={[-12, 3, 6]} intensity={30} color="#1558c9" distance={40} />
+      <pointLight position={[12, -3, 6]} intensity={20} color="#3d74e0" distance={40} />
       <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={2.2} color="#22d3ee" position={[-8, 3, 4]} scale={[6, 10, 1]} rotation-y={Math.PI / 3} />
-        <Lightformer form="rect" intensity={1.6} color="#f59e0b" position={[9, -2, 3]} scale={[3, 6, 1]} rotation-y={-Math.PI / 3} />
+        <Lightformer form="rect" intensity={2.2} color="#1558c9" position={[-8, 3, 4]} scale={[6, 10, 1]} rotation-y={Math.PI / 3} />
+        <Lightformer form="rect" intensity={1.6} color="#3d74e0" position={[9, -2, 3]} scale={[3, 6, 1]} rotation-y={-Math.PI / 3} />
         <Lightformer form="rect" intensity={1.4} color="#ffffff" position={[0, 8, 2]} scale={[12, 2, 1]} rotation-x={Math.PI / 2} />
       </Environment>
       <group ref={root}>

@@ -100,18 +100,18 @@ export function createKit(q: Quality): Kit {
   };
   const geo = { hero: make('hero'), stone: make('stone'), cert: make('cert'), paper: make('paper') };
   const line = (hex: string, boost: number, opacity: number) => new LineBasicMaterial({ color: hdr(hex, boost), transparent: true, opacity, depthWrite: false });
-  const edge = line('#67e8f9', 2.2, 0.95);
-  const edgeGold = line('#fbbf24', 2.2, 0.95);
-  const ghost = line('#22d3ee', 1.4, 0.3);
-  const ghostGold = line('#f59e0b', 1.4, 0.3);
-  const ringCyan = line('#67e8f9', 2.2, 0.75);
-  const ringAmber = line('#fbbf24', 2.2, 0.75);
-  const satCyan = new MeshBasicMaterial({ color: hdr('#67e8f9', 3), toneMapped: false });
-  const satAmber = new MeshBasicMaterial({ color: hdr('#f59e0b', 3.2), toneMapped: false });
+  const edge = line('#8eb4f0', 2.2, 0.95);
+  const edgeGold = line('#8eb4f0', 2.2, 0.95);
+  const ghost = line('#1558c9', 1.4, 0.3);
+  const ghostGold = line('#3d74e0', 1.4, 0.3);
+  const ringCyan = line('#8eb4f0', 2.2, 0.75);
+  const ringAmber = line('#8eb4f0', 2.2, 0.75);
+  const satCyan = new MeshBasicMaterial({ color: hdr('#8eb4f0', 3), toneMapped: false });
+  const satAmber = new MeshBasicMaterial({ color: hdr('#3d74e0', 3.2), toneMapped: false });
   const glass = glassFor(false);
   const glassPaper = glassFor(true);
-  const rim = makeRim('#22d3ee', '#f59e0b', 0.5);
-  const rimGold = makeRim('#f59e0b', '#22d3ee', 0.4);
+  const rim = makeRim('#1558c9', '#3d74e0', 0.5);
+  const rimGold = makeRim('#3d74e0', '#1558c9', 0.4);
   const sat = new SphereGeometry(1, 16, 12);
   const circle = circleGeometry();
   const soft = createSoftTexture();
@@ -159,7 +159,7 @@ export function createFaceMaterial(map: CanvasTexture, gold: boolean, phase: num
       uHover: { value: 0 },
       uEnter: { value: 1 },
       uPhase: { value: phase },
-      uTint: { value: new Color(gold ? '#fbbf24' : '#22d3ee') },
+      uTint: { value: new Color(gold ? '#8eb4f0' : '#1558c9') },
     },
     vertexShader: `varying vec2 vUv;
       void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,

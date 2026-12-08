@@ -79,7 +79,7 @@ export interface HowIWorkContent {
   readonly stages: readonly PipelineStage[];
 }
 
-export type DeploymentStatus = 'UAT' | 'In development' | 'Prototype delivered' | 'Scoping';
+export type DeploymentStatus = 'Built' | 'In development' | 'Prototype delivered' | 'Scoping';
 
 export interface Deployment {
   readonly id: string;
@@ -87,9 +87,11 @@ export interface Deployment {
   readonly description: string;
   readonly status: DeploymentStatus;
   readonly stack: readonly string[];
-  /** Headline metrics; empty when the résumé gives none. */
+  /** Headline metrics; empty when none apply. */
   readonly metrics: readonly string[];
   readonly details: readonly string[];
+  readonly githubUrl?: string;
+  readonly demoUrl?: string;
 }
 
 export interface DeploymentsContent {
@@ -99,10 +101,18 @@ export interface DeploymentsContent {
   readonly items: readonly Deployment[];
 }
 
+export type SkillLevel = 'hands-on' | 'working' | 'learning';
+
+export interface SkillEntry {
+  readonly name: string;
+  readonly level: SkillLevel;
+}
+
 export interface CapabilityGroup {
   readonly id: string;
   readonly name: string;
   readonly skills: readonly string[];
+  readonly skillEntries?: readonly SkillEntry[];
   readonly proof: string;
   readonly anchor: AnchorKey;
 }
@@ -124,7 +134,7 @@ export interface HistoryEntry {
   readonly company: string;
   readonly location: string;
   readonly roles: readonly Role[];
-  /** Marker text such as "Promoted in 9 months"; absent when none applies. */
+  /** Marker text such as "Client Project"; absent when none applies. */
   readonly marker?: string;
   readonly highlights: readonly string[];
 }
@@ -148,8 +158,8 @@ export interface EducationContent {
   readonly degrees: readonly Credential[];
   readonly certificationsHeading: string;
   readonly certifications: readonly Credential[];
-  readonly publicationHeading: string;
-  readonly publication: Publication;
+  readonly publicationHeading?: string;
+  readonly publication?: Publication;
 }
 
 export interface HistoryContent {

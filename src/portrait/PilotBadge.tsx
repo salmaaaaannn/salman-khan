@@ -24,7 +24,7 @@ export function PilotBadge({ size = 56, className }: PilotBadgeProps) {
       <span className="pilot-badge__ring" aria-hidden="true" />
       <img
         className="pilot-badge__img"
-        src="/portrait/harshal-badge.webp"
+        src="/portrait/salman-badge.webp"
         width={320}
         height={320}
         alt={content.meta.name}

@@ -23,7 +23,7 @@ describe('credentials vault', () => {
     expect(store.rects.has('pgp')).toBe(false);
   });
 
-  it('gives every credential in content.ts an object, with the degrees and publication as their own kinds', () => {
+  it('gives every credential in content.ts an object, with the degrees as their own kinds', () => {
     const { degrees, certifications, publication } = content.history.education;
     expect(specFor(degrees[0].id, degrees[0].issuer, degrees[0].title).kind).toBe('hero');
     expect(specFor(degrees[1].id, degrees[1].issuer, degrees[1].title).kind).toBe('stone');
@@ -35,8 +35,9 @@ describe('credentials vault', () => {
       expect(spec.ring).toContain(c.title.toUpperCase());
       expect(spec.ring).toContain(c.issuer.toUpperCase());
     }
-    expect(specFor(publication.id, publication.venue, publication.title).kind).toBe('paper');
-    // Five certifications, five different emblems and wordmarks, alternating gold and steel along the shelf.
+    if (publication) {
+      expect(specFor(publication.id, publication.venue, publication.title).kind).toBe('paper');
+    }
     expect(new Set(certifications.map((c) => specFor(c.id, c.issuer, c.title).emblem)).size).toBe(certifications.length);
     expect(new Set(certifications.map((c) => specFor(c.id, c.issuer, c.title).word)).size).toBe(certifications.length);
     const metals = certifications.map((c) => specFor(c.id, c.issuer, c.title).metal);

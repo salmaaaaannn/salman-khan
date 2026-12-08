@@ -72,9 +72,9 @@ function useLabel(text: string): CanvasTexture {
       g.letterSpacing = '7px';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.shadowColor = 'rgba(34,211,238,0.7)';
+      g.shadowColor = 'rgba(21,88,201,0.7)';
       g.shadowBlur = 14;
-      g.fillStyle = '#67E8F9';
+      g.fillStyle = '#8eb4f0';
       g.fillText(text, c.width / 2, c.height / 2 + 2);
       tex.needsUpdate = true;
     };
@@ -101,7 +101,7 @@ function Beam({ node, index, city, packets, fade }: { node: NodeDef; index: numb
     () => new MeshBasicMaterial({ color: COLORS.cyan.clone().multiplyScalar(1.1 * GLOW.city * 1.6), toneMapped: false, transparent: true, opacity: 0.8 }),
     [],
   );
-  const packetMat = useMemo(() => new MeshBasicMaterial({ color: new Color('#F59E0B').multiplyScalar(2.4), toneMapped: false, fog: false }), []);
+  const packetMat = useMemo(() => new MeshBasicMaterial({ color: new Color('#3d74e0').multiplyScalar(2.4), toneMapped: false, fog: false }), []);
   const packetRefs = useRef<Array<Mesh | null>>([]);
   const prevU = useRef<number[]>(Array.from({ length: PACKETS_PER_BEAM }, () => 0));
   const indexCount = geo.index ? geo.index.count : 0;

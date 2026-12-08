@@ -41,8 +41,8 @@ describe('BootScreen', () => {
     });
     const echo = container.querySelector('.boot__echo');
     expect(echo).toHaveAttribute('aria-hidden', 'true');
-    expect(echo).toHaveTextContent('HARSHAL SARAOGI');
-    expect(echo).toHaveTextContent('Forward-deployed. I build what I spec.');
+    expect(echo).toHaveTextContent('SALMAN KHAN');
+    expect(echo).toHaveTextContent('AI-powered. Full-stack engineered.');
     expect(screen.queryByRole('heading')).toBeNull();
   });
 

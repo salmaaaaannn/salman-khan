@@ -113,8 +113,8 @@ function World({ tier, reduced, onReady }: WorldProps) {
 
   return (
     <>
-      <color attach="background" args={['#07080a']} />
-      <fog attach="fog" args={['#07080a', 6.2, 14.5]} />
+      <color attach="background" args={['#030407']} />
+      <fog attach="fog" args={['#030407', 6.2, 14.5]} />
       <Clock />
       <CameraRig />
       <Lights shadowRes={q.keyRes} />
@@ -131,10 +131,10 @@ function World({ tier, reduced, onReady }: WorldProps) {
         </group>
         <Nodes city={city} packets={reduced ? 0 : q.packets} spread={L.nodeSpread} />
         {near > 0 ? (
-          <Sparkles count={near} scale={[3.4, 2.8, 2]} position={[0.1, 1.1, 0.1]} size={5} speed={reduced ? 0 : 0.35} opacity={0.95} color="#fbbf24" noise={0.7} />
+          <Sparkles count={near} scale={[3.4, 2.8, 2]} position={[0.1, 1.1, 0.1]} size={5} speed={reduced ? 0 : 0.35} opacity={0.95} color="#8eb4f0" noise={0.7} />
         ) : null}
         {far > 0 ? (
-          <Sparkles count={far} scale={[9, 4.5, 6]} position={[0.5, 1.8, -1.5]} size={2.2} speed={reduced ? 0 : 0.12} opacity={0.5} color="#67e8f9" noise={0.4} />
+          <Sparkles count={far} scale={[9, 4.5, 6]} position={[0.5, 1.8, -1.5]} size={2.2} speed={reduced ? 0 : 0.12} opacity={0.5} color="#8eb4f0" noise={0.4} />
         ) : null}
         <Start />
         <ReadyGate onReady={onReady} />
@@ -182,7 +182,7 @@ export default function HeroStage({ paused, reduced, pin, onReady, onLost }: Her
       shadows="percentage"
       gl={{ antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false }}
       onCreated={({ gl }) => {
-        gl.setClearColor('#07080a');
+        gl.setClearColor('#030407');
         gl.domElement.addEventListener('webglcontextlost', (event) => {
           event.preventDefault();
           onLost();

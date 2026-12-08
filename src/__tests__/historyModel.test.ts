@@ -19,23 +19,16 @@ describe('history timeline model', () => {
     expect(model.stations).toHaveLength(content.history.entries.length);
     const starts = model.stations.map((s) => s.start);
     expect([...starts].sort((a, b) => b - a)).toEqual(starts);
-    expect(model.stations[0]?.short).toBe('Paytm');
-    expect(model.stations[0]?.dates).toBe('Jul 2025 — present');
-    expect(model.stations[0]?.current).toBe(true);
-    expect(model.stations[2]?.dates).toBe('Sep 2022 — Dec 2023');
-  });
-
-  it('finds the two promotions, both nine months in', () => {
-    const model = buildModel(content.history.entries, NOW);
-    const promoted = model.stations.filter((s) => s.promotion);
-    expect(promoted.map((s) => s.short)).toEqual(['Paytm', 'ANS Commerce']);
-    for (const s of promoted) expect(s.promotion?.months).toBe(9);
-    expect(promoted[0]?.promotion?.label).toBe('Promoted in 9 months');
+    expect(model.stations[0]?.short).toBe('NK IMPEX');
+    expect(model.stations[0]?.dates).toBe('Aug 2026 — Oct 2026');
+    expect(model.stations[0]?.current).toBe(false);
+    expect(model.stations[1]?.short).toBe('Entwicklera');
+    expect(model.stations[1]?.dates).toBe('Apr 2025 — Jun 2025');
   });
 
   it('labels year marks inside the span', () => {
     const model = buildModel(content.history.entries, NOW);
-    expect(model.years.map((y) => y.year)).toEqual([2022, 2023, 2024, 2025, 2026]);
+    expect(model.years.map((y) => y.year)).toEqual([2026]);
     expect(monthLabel(2026 * 12 + 3)).toBe('APR 2026');
   });
 });

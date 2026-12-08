@@ -80,19 +80,20 @@ export function Badge() {
       <i className="hv2__tick hv2__tick--tl" aria-hidden="true" />
       <i className="hv2__tick hv2__tick--br" aria-hidden="true" />
       <div className="hv2__badge-photo">
-        <img src="/hero/harshal-badge.webp" alt={`Portrait of ${meta.name}`} width={320} height={320} decoding="async" />
+        <img src="/hero/salman-badge.webp" alt={`Portrait of ${meta.name}`} width={320} height={320} decoding="async" />
         <i className="hv2__badge-live" aria-hidden="true" />
       </div>
       <div className="hv2__badge-meta">
         <span>OPERATOR ID</span>
         <b>{meta.name.toUpperCase()}</b>
         <span>
-          {meta.currentRole.toUpperCase()} <i className="hv2__sep" aria-hidden="true" /> {meta.employer.toUpperCase()}
+          AI ENGINEER <i className="hv2__sep" aria-hidden="true" /> MUMBAI
         </span>
         <span className="hv2__badge-links">
           <a href={contact.resumePath} download={contact.resumeFileName}>
             RÉSUMÉ
           </a>
+          <ExternalLink href={contact.github}>GITHUB</ExternalLink>
           <ExternalLink href={contact.linkedin}>LINKEDIN</ExternalLink>
         </span>
       </div>

@@ -4,57 +4,23 @@
  * Only transform and opacity animate; the fog is one compositor layer that drifts very slowly.
  */
 .stage-world {
-  --glass-fill: linear-gradient(
-    155deg,
-    color-mix(in srgb, var(--t-1) 7%, transparent) 0%,
-    color-mix(in srgb, var(--t-1) 2%, transparent) 38%,
-    color-mix(in srgb, var(--g-0) 62%, transparent) 100%
-  );
-  --glass-edge: color-mix(in srgb, var(--t-1) 10%, transparent);
-  --glass-hi: inset 0 1px 0 color-mix(in srgb, var(--t-1) 12%, transparent);
-  --glass-drop: 0 40px 90px -40px color-mix(in srgb, black 90%, transparent);
-  --glow-cyan: color-mix(in srgb, var(--cyan-500) 22%, transparent);
-  --glow-amber: color-mix(in srgb, var(--amber-500) 20%, transparent);
-  --deep: color-mix(in srgb, var(--g-0) 55%, black);
+  --glass-fill: var(--surface);
+  --glass-edge: var(--line-1);
+  --glass-hi: none;
+  --glass-drop: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --glow-cyan: transparent;
+  --glow-amber: transparent;
+  --deep: var(--bg);
 
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  background: linear-gradient(to bottom, transparent 0, var(--deep) 14%, var(--deep) 86%, transparent 100%);
+  background: var(--bg);
 }
 
 .stage-world::before,
 .stage-world::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Fog: two slow radial washes, cyan high-left and amber low-right. */
-.stage-world::before {
-  inset: -10% -20%;
-  background:
-    radial-gradient(ellipse 45% 38% at 18% 22%, var(--glow-cyan), transparent 70%),
-    radial-gradient(ellipse 40% 34% at 84% 78%, var(--glow-amber), transparent 70%),
-    radial-gradient(ellipse 60% 30% at 50% 50%, color-mix(in srgb, var(--t-1) 3%, transparent), transparent 70%);
-  /* The wash overhangs the section by 10%; fade both ends so it never shows a hard edge over the section before it
-     (the hero's last frames, in particular). */
-  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
-  animation: stage-fog 26s ease-in-out infinite alternate;
-}
-
-/* Local schematic grid, brighter than the page grid and faded at the edges. */
-.stage-world::after {
-  background-image:
-    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
-  background-size: var(--grid-cell-major) var(--grid-cell-major);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, var(--mask-solid) 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, var(--mask-solid) 20%, transparent 100%);
-  opacity: 0.55;
+  content: none;
 }
 
 @keyframes stage-fog {

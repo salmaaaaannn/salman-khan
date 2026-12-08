@@ -116,7 +116,7 @@ function Ties({ layout }: { layout: TrackLayout }) {
       m.makeBasis(R, U, T.clone().negate());
       m.setPosition(P);
       mesh.setMatrixAt(i, m);
-      mesh.setColorAt(i, c.set('#22d3ee'));
+      mesh.setColorAt(i, c.set('#1558c9'));
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;

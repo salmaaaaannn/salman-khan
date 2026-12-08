@@ -23,11 +23,11 @@ export function readyAt(b: BlockDef): number {
 }
 
 export const COLORS = {
-  cyan: new Color('#22D3EE'),
+  cyan: new Color('#1558c9'),
   cyanDim: new Color('#0a3c48'),
-  amber: new Color('#F59E0B'),
+  amber: new Color('#3d74e0'),
   amberHot: new Color('#FFB020'),
-  white: new Color('#d8fbff'),
+  white: new Color('#d5e3f8'),
 };
 
 /**

@@ -121,9 +121,9 @@ export function Backdrop() {
     [1, 'rgba(255,255,255,0)'],
   ]);
   const warm = useGlowTexture([
-    [0, 'rgba(245,158,11,1)'],
-    [0.5, 'rgba(245,158,11,0.25)'],
-    [1, 'rgba(245,158,11,0)'],
+    [0, 'rgba(61,116,224,1)'],
+    [0.5, 'rgba(61,116,224,0.25)'],
+    [1, 'rgba(61,116,224,0)'],
   ]);
   const ref = useRef<THREE.Group>(null);
   useFrame(() => {
@@ -147,9 +147,9 @@ export function Backdrop() {
 export function GlowPool() {
   const tex = useGlowTexture([
     [0, 'rgba(255,190,90,0.40)'],
-    [0.22, 'rgba(34,211,238,0.30)'],
-    [0.6, 'rgba(34,211,238,0.08)'],
-    [1, 'rgba(34,211,238,0)'],
+    [0.22, 'rgba(21,88,201,0.30)'],
+    [0.6, 'rgba(21,88,201,0.08)'],
+    [1, 'rgba(21,88,201,0)'],
   ]);
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.2, 0]} renderOrder={2}>
@@ -171,7 +171,7 @@ export function Floor({ reflect, shadowRes }: FloorProps) {
   useFrame(() => {
     if (rings.current) rings.current.rotation.z = store.time * 0.12;
   });
-  const glow = useMemo(() => new THREE.Color('#22d3ee').multiplyScalar(2.2), []);
+  const glow = useMemo(() => new THREE.Color('#1558c9').multiplyScalar(2.2), []);
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2}>
@@ -205,7 +205,7 @@ export function Floor({ reflect, shadowRes }: FloorProps) {
         </mesh>
         <mesh>
           <ringGeometry args={[1.9, 1.905, 128, 1, 0.6, Math.PI * 0.9]} />
-          <meshBasicMaterial color="#f59e0b" toneMapped={false} transparent opacity={0.5 * F.ringOpacity} />
+          <meshBasicMaterial color="#3d74e0" toneMapped={false} transparent opacity={0.5 * F.ringOpacity} />
         </mesh>
       </group>
       <ContactShadows position={[0, 0.012, 0]} opacity={F.shadow.opacity} scale={F.shadow.scale} blur={F.shadow.blur} far={F.shadow.far} resolution={shadowRes} color="#000000" />

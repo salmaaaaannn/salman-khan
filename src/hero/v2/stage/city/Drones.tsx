@@ -111,12 +111,12 @@ export function Drones({ count }: { count: number }) {
     () => Array.from({ length: n }, () => TAIL_DOTS.map(() => createRef<Sprite>())),
     [n],
   );
-  const mat = useMemo(() => new MeshBasicMaterial({ color: new Color('#F59E0B').multiplyScalar(2.6), toneMapped: false, fog: false }), []);
+  const mat = useMemo(() => new MeshBasicMaterial({ color: new Color('#3d74e0').multiplyScalar(2.6), toneMapped: false, fog: false }), []);
   const haloMat = useMemo(
     () =>
       new SpriteMaterial({
         map: getSoftTexture(),
-        color: new Color('#F59E0B').multiplyScalar(1.5),
+        color: new Color('#3d74e0').multiplyScalar(1.5),
         blending: AdditiveBlending,
         depthWrite: false,
         toneMapped: false,

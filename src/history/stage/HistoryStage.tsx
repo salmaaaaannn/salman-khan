@@ -55,7 +55,7 @@ function FocusLight({ model, reduced }: { model: TimelineModel; reduced: boolean
     l.position.z += 1.2;
     l.intensity = reduced ? 0 : 9;
   });
-  return <pointLight ref={ref} color="#f59e0b" distance={9} decay={2} intensity={9} />;
+  return <pointLight ref={ref} color="#3d74e0" distance={9} decay={2} intensity={9} />;
 }
 
 interface WorldProps extends Pick<HistoryStageProps, 'model' | 'mode' | 'reduced' | 'tags'> {
@@ -91,16 +91,16 @@ function World({ model, mode, reduced, tags, tier, onReady }: WorldProps) {
 
   return (
     <>
-      <color attach="background" args={['#07080a']} />
-      <fog attach="fog" args={['#07080a', 14, 58]} />
+      <color attach="background" args={['#030407']} />
+      <fog attach="fog" args={['#030407', 14, 58]} />
       <Rig model={model} mode={mode} reduced={reduced} />
-      <ambientLight intensity={0.35} color="#9fb4c8" />
-      <directionalLight position={[-4, 6, 3]} intensity={1.1} color="#7fe6ff" />
-      <directionalLight position={[5, 2, -4]} intensity={0.9} color="#ffb877" />
+      <ambientLight intensity={0.35} color="#9aa8bc" />
+      <directionalLight position={[-4, 6, 3]} intensity={1.1} color="#8eb4f0" />
+      <directionalLight position={[5, 2, -4]} intensity={0.9} color="#6d97e6" />
       <FocusLight model={model} reduced={reduced} />
       <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={2.4} color="#22d3ee" position={[-5, 3, -2]} scale={[9, 3, 1]} />
-        <Lightformer form="rect" intensity={1.8} color="#f59e0b" position={[5, 1, 3]} scale={[6, 2, 1]} />
+        <Lightformer form="rect" intensity={2.4} color="#1558c9" position={[-5, 3, -2]} scale={[9, 3, 1]} />
+        <Lightformer form="rect" intensity={1.8} color="#3d74e0" position={[5, 1, 3]} scale={[6, 2, 1]} />
         <Lightformer form="ring" intensity={1.2} color="#ffffff" position={[0, 6, -4]} scale={4} />
       </Environment>
       <Grid
@@ -108,10 +108,10 @@ function World({ model, mode, reduced, tags, tier, onReady }: WorldProps) {
         args={[10, 10]}
         cellSize={0.7}
         cellThickness={0.7}
-        cellColor="#0b4a58"
+        cellColor="#12305c"
         sectionSize={3.5}
         sectionThickness={1.2}
-        sectionColor="#22d3ee"
+        sectionColor="#1558c9"
         fadeDistance={length}
         fadeStrength={1.4}
         infiniteGrid
@@ -127,10 +127,10 @@ function World({ model, mode, reduced, tags, tier, onReady }: WorldProps) {
       )}
       <TagProjector model={model} mode={mode} layer={tags} />
       {dust > 0 ? (
-        <Sparkles count={dust} scale={[9, 5, length]} position={[0, 0.6, mid.z]} size={2.6} speed={reduced ? 0 : 0.18} opacity={0.55} color="#67e8f9" noise={0.5} />
+        <Sparkles count={dust} scale={[9, 5, length]} position={[0, 0.6, mid.z]} size={2.6} speed={reduced ? 0 : 0.18} opacity={0.55} color="#8eb4f0" noise={0.5} />
       ) : null}
       {embers > 0 ? (
-        <Sparkles count={embers} scale={[7, 4, length]} position={[0, 0.4, mid.z]} size={3.4} speed={reduced ? 0 : 0.3} opacity={0.7} color="#fbbf24" noise={0.7} />
+        <Sparkles count={embers} scale={[7, 4, length]} position={[0, 0.4, mid.z]} size={3.4} speed={reduced ? 0 : 0.3} opacity={0.7} color="#8eb4f0" noise={0.7} />
       ) : null}
       <ReadyGate onReady={onReady} />
       <Effects q={q} />
@@ -180,7 +180,7 @@ export default function HistoryStage({ model, mode, paused, reduced, pin, tags, 
       camera={{ fov: 34, near: 0.1, far: 80, position: [3, 3, 8] }}
       gl={{ antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false }}
       onCreated={({ gl }) => {
-        gl.setClearColor('#07080a');
+        gl.setClearColor('#030407');
         gl.domElement.addEventListener('webglcontextlost', (event) => {
           event.preventDefault();
           onLost();

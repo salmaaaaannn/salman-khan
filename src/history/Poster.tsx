@@ -19,12 +19,12 @@ export function Poster({ active = 0 }: { readonly active?: number }) {
     <svg className="tl3__poster-svg" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="tl3-spine" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#f59e0b" />
-          <stop offset="0.35" stopColor="#22d3ee" />
-          <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
+          <stop offset="0" stopColor="#3d74e0" />
+          <stop offset="0.35" stopColor="#1558c9" />
+          <stop offset="1" stopColor="#1558c9" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <g stroke="#22d3ee" strokeOpacity="0.16" strokeWidth="1" fill="none">
+      <g stroke="#1558c9" strokeOpacity="0.16" strokeWidth="1" fill="none">
         {[-6, -4, -2, 0, 2, 4, 6, 8, 10].map((k) => (
           <line key={k} x1={470 + k * 18} y1="168" x2={470 + k * 120 - 170} y2="640" />
         ))}
@@ -33,18 +33,18 @@ export function Poster({ active = 0 }: { readonly active?: number }) {
         ))}
       </g>
       <path d="M250 640 C 250 520 320 420 330 330 S 420 230 452 192 S 470 170 472 150" stroke="url(#tl3-spine)" strokeWidth="3" fill="none" />
-      <path d="M250 640 C 250 520 320 420 330 330 S 420 230 452 192 S 470 170 472 150" stroke="#22d3ee" strokeOpacity="0.2" strokeWidth="12" fill="none" />
+      <path d="M250 640 C 250 520 320 420 330 330 S 420 230 452 192 S 470 170 472 150" stroke="#1558c9" strokeOpacity="0.2" strokeWidth="12" fill="none" />
       {stations.map((s, i) => (
         <g key={i}>
           <polygon
             points={hex(s.x, s.y, 130 * s.s)}
-            fill={s.amber ? '#f59e0b' : '#22d3ee'}
+            fill={s.amber ? '#3d74e0' : '#1558c9'}
             fillOpacity="0.05"
-            stroke={s.amber ? '#f59e0b' : '#22d3ee'}
+            stroke={s.amber ? '#3d74e0' : '#1558c9'}
             strokeOpacity={s.amber ? 0.9 : 0.55}
             strokeWidth={Math.max(1, 3 * s.s)}
           />
-          <circle cx={s.x} cy={s.y} r={14 * s.s + 2} fill={s.amber ? '#fbbf24' : '#22d3ee'} fillOpacity={s.amber ? 1 : 0.8} />
+          <circle cx={s.x} cy={s.y} r={14 * s.s + 2} fill={s.amber ? '#8eb4f0' : '#1558c9'} fillOpacity={s.amber ? 1 : 0.8} />
         </g>
       ))}
     </svg>

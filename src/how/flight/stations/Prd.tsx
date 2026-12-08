@@ -96,8 +96,8 @@ function Stack({ spec, index, labelFigure, labelCaption }: { spec: StackSpec; in
     const m = ref.current;
     if (!m) return;
     const c = new Color();
-    const a = new Color('#1f5766');
-    const b = new Color('#2a7385');
+    const a = new Color('#16325f');
+    const b = new Color('#1c3f78');
     for (let k = 0; k < n; k += 1) m.setColorAt(k, c.copy(k % 2 ? a : b).multiplyScalar(k % 10 === 0 ? 2.1 : 1.15));
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
   }, [n]);

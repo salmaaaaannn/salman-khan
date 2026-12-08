@@ -8,7 +8,7 @@ import { SectionIntro } from '../ui/SectionIntro';
 import { FeaturedQuote, MarqueeQuote } from './QuoteCard';
 import './Recognition.css';
 
-const FEATURED_ID = 'itc';
+const FEATURED_ID = 'jai-hind-2026';
 
 interface RowProps {
   readonly label: string;

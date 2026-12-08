@@ -33,9 +33,21 @@ export function CapStack() {
               <CapGlyph shape={look.shape} tone={look.tone} skills={group.skills.length} />
             </div>
             <ul className="cap-card__skills">
-              {group.skills.map((skill) => (
-                <li key={skill} className="cap-chip">
-                  {skill}
+              {(group.skillEntries ?? group.skills.map((s) => ({ name: s, level: 'hands-on' as const }))).map((entry) => (
+                <li
+                  key={entry.name}
+                  className="cap-chip"
+                  data-level={entry.level}
+                  title={
+                    entry.level === 'hands-on'
+                      ? 'Hands-on experience'
+                      : entry.level === 'working'
+                        ? 'Working knowledge'
+                        : 'Actively learning'
+                  }
+                >
+                  <i className="cap-chip__dot" aria-hidden="true" />
+                  {entry.name}
                 </li>
               ))}
             </ul>

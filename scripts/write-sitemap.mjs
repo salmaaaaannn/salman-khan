@@ -2,7 +2,7 @@
 // Writes public/sitemap.xml (committed) and dist/sitemap.xml when dist/ exists, so a build always carries the build date.
 import { existsSync, writeFileSync } from 'node:fs';
 
-const SITE = 'https://harshalsaraogi.com/';
+const SITE = 'https://khan-salman.vercel.app/';
 const lastmod = new Date().toISOString().slice(0, 10);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -49,9 +49,9 @@ export function Badge({ spec, index, store, kit, still }: BadgeProps) {
     const sprite = (hex: string, boost: number, opacity: number) =>
       new SpriteMaterial({ map: kit.soft, color: hdr(hex, boost), transparent: true, opacity, blending: AdditiveBlending, depthWrite: false });
     return {
-      halo: sprite(gold ? '#f59e0b' : '#22d3ee', 1, 0.15),
-      floor: sprite(gold ? '#f59e0b' : '#22d3ee', 1.8, 0.55),
-      line: sprite(gold ? '#fde68a' : '#a5f3fc', 2.6, 0.9),
+      halo: sprite(gold ? '#3d74e0' : '#1558c9', 1, 0.15),
+      floor: sprite(gold ? '#3d74e0' : '#1558c9', 1.8, 0.55),
+      line: sprite(gold ? '#d5e2f8' : '#b9cff5', 2.6, 0.9),
     };
   }, [kit.soft, gold]);
   useEffect(

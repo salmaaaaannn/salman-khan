@@ -50,11 +50,11 @@ void main() {
   float grid = (1.0 - smoothstep(0.0, 0.025, min(g.x, g.y))) * 0.05;
   float sheen = 0.5 + 0.5 * sin((vUv.x * 1.4 - vUv.y * 0.9) * 6.0 + uTime * 0.6);
 
-  vec3 body = vec3(0.015, 0.05, 0.065) + uTint * 0.05 * (0.55 + 0.45 * vUv.y);
+  vec3 body = vec3(0.012, 0.016, 0.028) + uTint * 0.05 * (0.55 + 0.45 * vUv.y);
   vec3 col = body + uTint * (rim * 1.7 * uGlow + grid) + uTint * sheen * 0.025;
   vec4 m = uHasMap > 0.5 ? texture2D(uMap, vUv) : vec4(0.0);
   col = mix(col, m.rgb * 1.15, m.a);
-  col += vec3(0.55, 0.92, 1.0) * band * 1.8;
+  col += vec3(0.32, 0.52, 0.88) * band * 1.8;
 
   float alpha = (0.5 + rim * 0.6 + m.a * 0.45) * vis + band * 0.8;
   gl_FragColor = vec4(col, clamp(alpha * uAlpha, 0.0, 1.0) * inside);
@@ -83,7 +83,7 @@ export function createGlassMaterial(o: GlassOptions): GlassMaterial {
     uniforms: UniformsUtils.merge([
       UniformsLib.fog,
       {
-        uTint: { value: (o.tint ?? new Color('#22d3ee')).clone() },
+        uTint: { value: (o.tint ?? new Color('#1558c9')).clone() },
         uReveal: { value: 0 },
         uAlpha: { value: 1 },
         uGlow: { value: o.glow ?? 1 },

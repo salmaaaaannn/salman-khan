@@ -1,33 +1,35 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { bays } from '../data/deployment-bays';
-import { hrmsArchitecture } from '../data/hrms-architecture';
 import { Deployments } from '../deployments/Deployments';
 import { layoutFor } from '../deployments/three/layouts';
 import { createPacketSim } from '../deployments/three/packets';
 import { fitDistance, highlightFor, neighbours } from '../deployments/three/spec';
 
 describe('bay data', () => {
-  it('has the four flagships in order and no BSS', () => {
-    expect(bays.map((b) => b.name)).toEqual(['TravelDesk', 'HRMS', 'Cloud Commerce', 'AI To Com']);
-    const text = JSON.stringify(bays);
-    expect(text).not.toMatch(/\bBSS\b/);
-    expect(text).not.toMatch(/AI Operations/);
+  it('has all eight featured projects in order', () => {
+    expect(bays.map((b) => b.name)).toEqual([
+      'NURA AI',
+      'Royals ScoutIQ',
+      '2D Metaverse',
+      'CyberDome',
+      'EvoCity Nexus',
+      'CyberShield-X',
+      'AI Fitness Tracker',
+      'SmartWrite',
+    ]);
   });
 
-  it('keeps the HRMS at 29 modules in seven clusters and never names the incumbent vendor', () => {
-    const modules = hrmsArchitecture.nodes.filter((n) => n.kind === 'module');
-    expect(modules).toHaveLength(29);
-    expect(new Set(modules.map((m) => m.group)).size).toBe(7);
-    expect(hrmsArchitecture.nodes.filter((n) => n.kind === 'satellite')).toHaveLength(5);
-  });
-
-  it('describes TravelDesk as 18 services plus integrations, confirmed', () => {
-    const arch = bays[0]?.architecture;
-    expect(arch?.nodes.filter((n) => n.kind === 'service')).toHaveLength(16);
-    expect(arch?.nodes.filter((n) => n.kind === 'frontend' || n.kind === 'gateway')).toHaveLength(2);
-    expect(arch?.nodes.filter((n) => n.kind === 'integration')).toHaveLength(3);
-    expect(arch?.nodes.filter((n) => n.kind === 'integration-phase2')).toHaveLength(2);
+  it('gives every project a valid directed architecture with unique node ids', () => {
+    for (const bay of bays) {
+      const ids = new Set(bay.architecture.nodes.map((n) => n.id));
+      expect(ids.size).toBe(bay.architecture.nodes.length);
+      expect(bay.architecture.edges.length).toBeGreaterThan(0);
+      for (const e of bay.architecture.edges) {
+        expect(ids.has(e.from)).toBe(true);
+        expect(ids.has(e.to)).toBe(true);
+      }
+    }
   });
 });
 
@@ -46,7 +48,7 @@ describe.each([false, true])('layouts (portrait=%s)', (portrait) => {
     expect(spec.extent.maxX).toBeGreaterThan(spec.extent.minX);
   });
 
-  it('draws every architecture node (clusters stand in for their modules)', () => {
+  it('draws every architecture node', () => {
     for (const bay of bays) {
       const spec = layoutFor(bay, portrait);
       const drawn = new Set(spec.nodes.map((n) => n.id));
@@ -62,33 +64,23 @@ describe.each([false, true])('layouts (portrait=%s)', (portrait) => {
 });
 
 describe('scene helpers', () => {
-  const hrms = layoutFor(bays[1]!, false);
+  const nura = layoutFor(bays[0]!, false);
 
-  it('opens the first HRMS cluster and tucks its modules into a tray', () => {
-    expect(hrms.clusters).toHaveLength(7);
-    expect(hrms.initialOpen).toBe(hrms.clusters[0]);
-    const mods = hrms.nodes.filter((n) => n.parent === hrms.initialOpen);
-    expect(mods.length).toBeGreaterThan(0);
-    for (const m of mods) expect(m.open).toBeDefined();
-  });
-
-  it('lights a node, its neighbours and the links between them; a cluster lights its modules', () => {
-    const gateway = layoutFor(bays[0]!, false);
-    const lit = highlightFor(gateway, 'approval');
-    expect(lit.nodes.has('approval')).toBe(true);
-    expect(lit.nodes.has('gateway')).toBe(true);
-    expect(neighbours(gateway, 'approval')).toContain('Booking coordination');
-    const cluster = highlightFor(hrms, 'core-hr');
-    expect(cluster.nodes.has('employee-master')).toBe(true);
+  it('lights a node, its neighbours and the links between them', () => {
+    const lit = highlightFor(nura, 'ocr');
+    expect(lit.nodes.has('ocr')).toBe(true);
+    expect(lit.nodes.has('api')).toBe(true);
+    expect(lit.nodes.has('ml')).toBe(true);
+    expect(neighbours(nura, 'ocr')).toContain('ML Risk Engine');
   });
 
   it('fits a wider canvas with a nearer camera than a narrow one', () => {
-    const { extent, rot } = hrms;
+    const { extent, rot } = nura;
     expect(fitDistance(extent, rot, 30, 2.4)).toBeLessThan(fitDistance(extent, rot, 30, 0.8));
   });
 
   it('runs packets deterministically and keeps them on their routes', () => {
-    const spec = layoutFor(bays[3]!, false);
+    const spec = layoutFor(bays[1]!, false);
     const a = createPacketSim(spec.routes, 8, spec.startIds);
     const b = createPacketSim(spec.routes, 8, spec.startIds);
     for (let i = 0; i < 200; i += 1) {
@@ -103,14 +95,23 @@ describe('scene helpers', () => {
 });
 
 describe('Deployments section', () => {
-  it('renders four labelled bays with status, figures and a keyboard-reachable component index', () => {
+  it('renders eight labelled bays with status, figures and a keyboard-reachable component index', () => {
     render(<Deployments />);
-    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent?.replace(/\d{2}$/, ''))).toEqual(['TravelDesk', 'HRMS', 'Cloud Commerce', 'AI To Com']);
-    const nav = screen.getByRole('group', { name: 'Deployment bays' });
-    expect(within(nav).getAllByRole('button')).toHaveLength(4);
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent?.replace(/\d{2}$/, ''))).toEqual([
+      'NURA AI',
+      'Royals ScoutIQ',
+      '2D Metaverse',
+      'CyberDome',
+      'EvoCity Nexus',
+      'CyberShield-X',
+      'AI Fitness Tracker',
+      'SmartWrite',
+    ]);
+    const nav = screen.getByRole('group', { name: 'Featured projects' });
+    expect(within(nav).getAllByRole('button')).toHaveLength(8);
     // Roving tabindex: one tab stop per bay.
     const toolbars = screen.getAllByRole('toolbar');
-    expect(toolbars).toHaveLength(4);
+    expect(toolbars).toHaveLength(8);
     for (const t of toolbars) {
       const stops = within(t).getAllByRole('button').filter((b) => b.getAttribute('tabindex') === '0');
       expect(stops).toHaveLength(1);
@@ -119,19 +120,11 @@ describe('Deployments section', () => {
 
   it('pins a part on click and describes what it connects to', () => {
     render(<Deployments />);
-    const chip = screen.getAllByRole('button', { name: 'Approval workflow' })[0]!;
+    const chip = screen.getAllByRole('button', { name: 'OCR Engine' })[0]!;
     fireEvent.click(chip);
     expect(chip).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/Routes requests and claims through multi-level approvals/)).toBeInTheDocument();
+    expect(screen.getByText(/Extracts lab values and text from uploaded medical reports/)).toBeInTheDocument();
     fireEvent.click(chip);
     expect(chip).toHaveAttribute('aria-pressed', 'false');
-  });
-
-  it('lists the modules of the open HRMS cluster', () => {
-    render(<Deployments />);
-    expect(screen.getByText(/Core HR open:/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Talent & performance/ }));
-    expect(screen.getByText('Cluster · 4 modules')).toBeInTheDocument();
-    expect(screen.getByText(/Modules: Performance Management, Goals & OKRs/)).toBeInTheDocument();
   });
 });

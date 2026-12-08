@@ -9,10 +9,10 @@ type Ctx = CanvasRenderingContext2D;
 const TAU = Math.PI * 2;
 
 /** Canvas 2D cannot read CSS variables, so the two palette colours are repeated here (tokens.css is the source). */
-const CYAN = '#22d3ee';
-const CYAN_SOFT = '#67e8f9';
-const AMBER = '#f59e0b';
-const AMBER_SOFT = '#fbbf24';
+const CYAN = '#1558c9';
+const CYAN_SOFT = '#8eb4f0';
+const AMBER = '#3d74e0';
+const AMBER_SOFT = '#8eb4f0';
 
 function makeCanvas(w: number, h = w): HTMLCanvasElement {
   const c = document.createElement('canvas');
@@ -331,9 +331,9 @@ function paintFace(canvas: HTMLCanvasElement, spec: BadgeSpec): void {
 
   // Panel: a faint cool wash, brighter toward the top-left where the light sheen enters.
   const panel = g.createLinearGradient(0, 0, W, H);
-  panel.addColorStop(0, gold ? 'rgba(245, 158, 11, 0.09)' : 'rgba(34, 211, 238, 0.17)');
-  panel.addColorStop(0.55, gold ? 'rgba(245, 158, 11, 0.02)' : 'rgba(34, 211, 238, 0.03)');
-  panel.addColorStop(1, 'rgba(34, 211, 238, 0.08)');
+  panel.addColorStop(0, gold ? 'rgba(61, 116, 224, 0.09)' : 'rgba(21, 88, 201, 0.17)');
+  panel.addColorStop(0.55, gold ? 'rgba(61, 116, 224, 0.02)' : 'rgba(21, 88, 201, 0.03)');
+  panel.addColorStop(1, 'rgba(21, 88, 201, 0.08)');
   g.fillStyle = panel;
   g.fillRect(0, 0, W, H);
 
@@ -356,7 +356,7 @@ function paintFace(canvas: HTMLCanvasElement, spec: BadgeSpec): void {
   const labelMax = W * (kind === 'paper' ? 0.45 : kind === 'cert' ? 0.5 : 0.56);
   const labelSize = fit(g, spec.top, 600, MONO, S * (kind === 'cert' ? 0.07 : 0.062), 0.2, labelMax);
   g.font = `600 ${labelSize}px ${MONO}`;
-  g.fillStyle = gold ? '#fde68a' : '#a5f3fc';
+  g.fillStyle = gold ? '#d5e2f8' : '#b9cff5';
   tracked(g, spec.top, x0, labelY, labelSize * 0.2);
 
   // The wordmark: large, white-hot, with a coloured bloom behind it. One or two lines.
@@ -398,7 +398,7 @@ function paintFace(canvas: HTMLCanvasElement, spec: BadgeSpec): void {
     const parts = kind === 'paper' ? wrap(spec.sub, 16) : [spec.sub];
     const subSize = fit(g, parts.reduce((a, b) => (b.length > a.length ? b : a), ''), 600, MONO, S * (kind === 'cert' ? 0.066 : 0.058), 0.16, W * (kind === 'cert' ? 0.82 : 0.7));
     g.font = `600 ${subSize}px ${MONO}`;
-    g.fillStyle = gold ? '#fde68a' : '#cffafe';
+    g.fillStyle = gold ? '#d5e2f8' : '#cffafe';
     parts.forEach((part, i) => tracked(g, part, x0, below + S * 0.07 + subSize * 1.2 * (i + 1) - subSize * 0.2, subSize * 0.16));
   }
 

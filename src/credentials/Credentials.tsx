@@ -125,7 +125,9 @@ export function Credentials() {
 
   const specs = useMemo(() => {
     const all = [...education.degrees, ...education.certifications].map((c) => specFor(c.id, c.issuer, c.title));
-    all.push(specFor(education.publication.id, education.publication.venue, education.publication.title));
+    if (education.publication) {
+      all.push(specFor(education.publication.id, education.publication.venue, education.publication.title));
+    }
     return all;
   }, [education]);
   const spec = useCallback((id: string) => specs.find((s) => s.id === id) ?? specFor(id, ''), [specs]);
@@ -244,26 +246,28 @@ export function Credentials() {
               </ul>
             </section>
 
-            <section className="vault__group vault__group--pub" aria-labelledby="vault-pub">
-              <h3 id="vault-pub" className="visually-hidden">
-                {education.publicationHeading}
-              </h3>
-              <ul className="vault__pubs">
-                <Card
-                  credential={{ id: education.publication.id, title: education.publication.title, issuer: education.publication.venue }}
-                  spec={spec(education.publication.id)}
-                  store={store}
-                  className="cred--paper"
-                  tag={education.publicationHeading}
-                  pinned={pinned === education.publication.id}
-                  onPin={pin}
-                >
-                  <ExternalLink href={education.publication.url} className="cred__link" icon>
-                    {ui.journalLabel}
-                  </ExternalLink>
-                </Card>
-              </ul>
-            </section>
+            {education.publication ? (
+              <section className="vault__group vault__group--pub" aria-labelledby="vault-pub">
+                <h3 id="vault-pub" className="visually-hidden">
+                  {education.publicationHeading}
+                </h3>
+                <ul className="vault__pubs">
+                  <Card
+                    credential={{ id: education.publication.id, title: education.publication.title, issuer: education.publication.venue }}
+                    spec={spec(education.publication.id)}
+                    store={store}
+                    className="cred--paper"
+                    tag={education.publicationHeading}
+                    pinned={pinned === education.publication.id}
+                    onPin={pin}
+                  >
+                    <ExternalLink href={education.publication.url} className="cred__link" icon>
+                      {ui.journalLabel}
+                    </ExternalLink>
+                  </Card>
+                </ul>
+              </section>
+            ) : null}
           </div>
 
           <section className="vault__group vault__group--certs" aria-labelledby="vault-certs">

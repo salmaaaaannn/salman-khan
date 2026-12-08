@@ -119,10 +119,10 @@ export function PortraitCard() {
             <div className="portrait-card__bg" aria-hidden="true" />
             <img
               className="portrait-card__img"
-              src="/portrait/harshal-duotone.webp"
+              src="/portrait/salman-duotone.webp"
               width={982}
               height={1200}
-              alt={`${meta.name}, smiling, in sunglasses and a polo shirt; the photo is rendered in the site's cyan duotone.`}
+              alt={`${meta.name}, in a navy suit and tie, rendered in the site's cyan-graphite duotone.`}
               decoding="async"
               loading="lazy"
               draggable={false}
@@ -134,7 +134,7 @@ export function PortraitCard() {
             </div>
             <div className="portrait-card__caption">
               <span className="portrait-card__name mono-label">
-                {meta.name} <span aria-hidden="true">·</span> {meta.currentRole}, {meta.employer}
+                {meta.name} <span aria-hidden="true">·</span> {meta.currentRole}
               </span>
               <span className="portrait-card__status mono-label">{contact.badge}</span>
             </div>
@@ -148,7 +148,7 @@ export function PortraitCard() {
           </div>
         </div>
       </div>
-      <figcaption className="mono-caption portrait-card__credit">Harshal, off-duty</figcaption>
+      <figcaption className="mono-caption portrait-card__credit">Salman Khan · {meta.location}</figcaption>
     </figure>
   );
 }

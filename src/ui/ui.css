@@ -30,11 +30,11 @@
   padding: 0 var(--s-5);
   border: 1px solid transparent;
   border-radius: var(--r-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-button);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
   font-weight: var(--w-medium);
-  letter-spacing: var(--ls-button);
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
   transition:
     background-color var(--d-fast) var(--e-out),
@@ -44,11 +44,11 @@
 
 .btn--primary {
   background: var(--cyan-500);
-  color: var(--g-0);
+  color: var(--on-accent);
 }
 
 .btn--primary:hover {
-  background: var(--cyan-400);
+  background: #1c66e0;
 }
 
 .btn--primary:active {
@@ -58,7 +58,8 @@
 
 .btn--secondary {
   color: var(--t-1);
-  border-color: var(--border-control);
+  border-color: var(--line-1);
+  background: var(--surface);
 }
 
 .btn--secondary:hover {
@@ -162,7 +163,7 @@
   padding: 0 var(--s-2);
   background: var(--fill-cyan);
   border: 1px solid var(--line-2);
-  border-radius: var(--r-1);
+  border-radius: var(--r-pill);
   color: var(--cyan-400);
   font-family: var(--font-mono);
   font-size: var(--fs-chip);

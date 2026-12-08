@@ -39,7 +39,7 @@ describe('hero v2, with no 3D (jsdom has no WebGL)', () => {
     mockMedia(() => false);
     const { container } = renderHero();
     const cta = container.querySelector('.hv2__cta') as HTMLElement;
-    expect(within(cta).getByRole('link', { name: /See deployments/ })).toHaveAttribute('href', '#deployments');
+    expect(within(cta).getByRole('link', { name: /View projects/ })).toHaveAttribute('href', '#deployments');
     const resume = within(cta).getByRole('link', { name: 'Download résumé' });
     expect(resume).toHaveAttribute('href', content.contact.resumePath);
     expect(resume).toHaveAttribute('download', content.contact.resumeFileName);
@@ -48,12 +48,12 @@ describe('hero v2, with no 3D (jsdom has no WebGL)', () => {
   it('renders every piece of copy at once: eyebrow, tagline, caption, badge, status bar', () => {
     mockMedia(() => false);
     const { container } = renderHero();
-    expect(container).toHaveTextContent('OPEN TO FORWARD DEPLOYED ENGINEER ROLES');
-    expect(container).toHaveTextContent('Forward-deployed.');
-    expect(container).toHaveTextContent('I build what I spec.');
+    expect(container).toHaveTextContent('AI ENGINEER & FULL-STACK DEVELOPER');
+    expect(container).toHaveTextContent('AI-powered.');
+    expect(container).toHaveTextContent('Full-stack engineered.');
     expect(screen.getByText(CAPTION)).toBeInTheDocument();
     const badge = screen.getByLabelText('Operator ID');
-    expect(within(badge).getByRole('img')).toHaveAttribute('src', '/hero/harshal-badge.webp');
+    expect(within(badge).getByRole('img')).toHaveAttribute('src', '/hero/salman-badge.webp');
     expect(within(badge).getByRole('link', { name: 'RÉSUMÉ' })).toHaveAttribute('href', content.contact.resumePath);
     const bar = screen.getByRole('group', { name: 'Live status' });
     expect(bar).toHaveTextContent('LIVE');

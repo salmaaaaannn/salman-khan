@@ -18,8 +18,8 @@ import type { Station as StationModel, TimelineModel } from '../timelineModel';
 import { type GateGeometry, GATE_R, hexPoints, OVERVIEW_SCALE } from './gate';
 import { monthsBack, pathPoint, pathTangent } from './path';
 
-const CYAN = new Color('#22d3ee');
-const AMBER = new Color('#f59e0b');
+const CYAN = new Color('#1558c9');
+const AMBER = new Color('#3d74e0');
 const WHITE = new Color('#ffffff');
 const hexStuds = hexPoints(GATE_R - 0.075);
 
@@ -132,7 +132,7 @@ export function Station({ station, index, model, gate, reduced, glass, halo }: S
         <mesh geometry={gate.frame}>
           {glass ? (
             <meshPhysicalMaterial
-              color="#0d1c22"
+              color="#0a1018"
               metalness={0.35}
               roughness={0.16}
               transmission={0.5}
@@ -141,20 +141,20 @@ export function Station({ station, index, model, gate, reduced, glass, halo }: S
               clearcoat={1}
               clearcoatRoughness={0.1}
               envMapIntensity={1.6}
-              attenuationColor="#0e7490"
+              attenuationColor="#1558c9"
               attenuationDistance={1.5}
             />
           ) : (
-            <meshStandardMaterial color="#0d1c22" metalness={0.5} roughness={0.25} transparent opacity={0.8} envMapIntensity={1.2} />
+            <meshStandardMaterial color="#0a1018" metalness={0.5} roughness={0.25} transparent opacity={0.8} envMapIntensity={1.2} />
           )}
         </mesh>
         <lineSegments geometry={gate.edges}>
-          <lineBasicMaterial ref={edgeMat} color="#22d3ee" transparent toneMapped={false} />
+          <lineBasicMaterial ref={edgeMat} color="#1558c9" transparent toneMapped={false} />
         </lineSegments>
         <mesh geometry={gate.face}>
           <meshBasicMaterial
             ref={faceMat}
-            color="#22d3ee"
+            color="#1558c9"
             transparent
             opacity={0.05}
             depthWrite={false}
@@ -171,7 +171,7 @@ export function Station({ station, index, model, gate, reduced, glass, halo }: S
             }}
           >
             <sphereGeometry args={[0.04, 10, 8]} />
-            <meshBasicMaterial color="#22d3ee" toneMapped={false} />
+            <meshBasicMaterial color="#1558c9" toneMapped={false} />
           </mesh>
         ))}
         <group ref={spin}>
@@ -182,11 +182,11 @@ export function Station({ station, index, model, gate, reduced, glass, halo }: S
         </group>
         <mesh>
           <icosahedronGeometry args={[0.2, 1]} />
-          <meshBasicMaterial ref={wire} color="#22d3ee" wireframe transparent opacity={0.85} toneMapped={false} />
+          <meshBasicMaterial ref={wire} color="#1558c9" wireframe transparent opacity={0.85} toneMapped={false} />
         </mesh>
         <mesh>
           <sphereGeometry args={[0.1, 20, 14]} />
-          <meshBasicMaterial ref={core} color="#22d3ee" toneMapped={false} />
+          <meshBasicMaterial ref={core} color="#1558c9" toneMapped={false} />
         </mesh>
         {station.roles.map((r, i) => (
           <mesh
@@ -196,7 +196,7 @@ export function Station({ station, index, model, gate, reduced, glass, halo }: S
             }}
           >
             <sphereGeometry args={[0.035, 10, 8]} />
-            <meshBasicMaterial color="#f59e0b" toneMapped={false} />
+            <meshBasicMaterial color="#3d74e0" toneMapped={false} />
           </mesh>
         ))}
         <sprite ref={haloSprite} material={haloMat} scale={[2, 2, 1]} />
@@ -309,7 +309,7 @@ export function Flare({ station, index, model, reduced, halo }: FlareProps) {
       </group>
       <mesh ref={diamond}>
         <octahedronGeometry args={[1, 0]} />
-        <meshBasicMaterial color="#f59e0b" toneMapped={false} />
+        <meshBasicMaterial color="#3d74e0" toneMapped={false} />
       </mesh>
       <mesh ref={beam} position={[0, 0.75, 0]}>
         <cylinderGeometry args={[0.006, 0.03, 1.5, 8, 1, true]} />

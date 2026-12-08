@@ -123,9 +123,9 @@ export function Research({ stage, quality }: Props) {
         ...t,
         tex: labelTexture({
           text: t.n,
-          color: t.bench ? '#fbbf24' : '#67e8f9',
+          color: t.bench ? '#8eb4f0' : '#8eb4f0',
           plate: 'rgba(5,9,12,0.93)',
-          edge: t.bench ? 'rgba(245,158,11,0.7)' : 'rgba(34,211,238,0.5)',
+          edge: t.bench ? 'rgba(61,116,224,0.7)' : 'rgba(21,88,201,0.5)',
         }),
         end: new Vector3(slot[0], slot[1], 0.3),
         start: new Vector3((rand() - 0.5) * 9, (rand() - 0.5) * 5, -2 + rand() * 5),

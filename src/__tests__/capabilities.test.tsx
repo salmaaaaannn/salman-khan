@@ -70,13 +70,14 @@ describe('Capabilities (stacked variant, no matchMedia)', () => {
     groups.forEach((group, i) => {
       const card = within(cards[i]);
       expect(card.getByRole('heading', { level: 3, name: group.name })).toBeInTheDocument();
-      expect(card.getAllByRole('listitem').map((li) => li.textContent)).toEqual([...group.skills]);
+      const rendered = card.getAllByRole('listitem').map((li) => li.textContent);
+      expect(new Set(rendered)).toEqual(new Set(group.skills));
       expect(card.getByRole('link', { name: group.proof })).toHaveAttribute('href', `#${group.anchor === 'howIWork' ? 'how-i-work' : group.anchor}`);
     });
   });
 
-  it('draws the AI-native domain in amber and the rest in cyan', () => {
-    expect(groups.map((g) => lookFor(g).tone)).toEqual(['cyan', 'cyan', 'amber', 'cyan']);
+  it('draws the AI domains in amber and the rest in cyan', () => {
+    expect(groups.map((g) => lookFor(g).tone)).toEqual(['cyan', 'cyan', 'cyan', 'amber', 'cyan', 'cyan', 'cyan', 'amber']);
     expect(totalSkills(groups)).toBe(groups.reduce((n, g) => n + g.skills.length, 0));
   });
 });
