@@ -1,4 +1,4 @@
-/* Reticle follows the pointer (B.7.9). Never hides the system cursor. */
+/* Rotating 3D corner-bracket square reticle (B.7.9). Never hides the system cursor. */
 .cursor {
   position: fixed;
   top: 0;
@@ -15,41 +15,99 @@
   opacity: 1;
 }
 
-.cursor__ring {
+.cursor__reticle {
+  --size: 26px;
+  --arm: 7px;
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--s-5);
-  height: var(--s-5);
-  transform: translate(-50%, -50%);
-  border: 1px solid var(--cyan-500);
-  border-radius: var(--r-pill);
-  opacity: 0.8;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  animation: cursor-spin-3d 6s linear infinite;
   transition:
     width var(--d-base) var(--e-out),
-    height var(--d-base) var(--e-out),
-    background-color var(--d-base) var(--e-out);
+    height var(--d-base) var(--e-out);
 }
 
-.cursor__ring::after {
-  content: "";
+.cursor__c {
   position: absolute;
-  inset: 50% auto auto 50%;
-  width: calc(var(--s-1) / 2);
-  height: calc(var(--s-1) / 2);
+  width: var(--arm);
+  height: var(--arm);
+  border-color: var(--cyan-400);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color var(--d-base) var(--e-out);
+}
+
+.cursor__c--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.cursor__c--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.cursor__c--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.cursor__c--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.cursor__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
   transform: translate(-50%, -50%);
-  border-radius: var(--r-pill);
-  background: var(--cyan-500);
+  border-radius: 50%;
+  background: var(--t-1);
 }
 
-.cursor.is-target .cursor__ring {
-  width: var(--s-6);
-  height: var(--s-6);
-  background: var(--fill-cyan);
+.cursor.is-target .cursor__reticle {
+  --size: 34px;
+  --arm: 9px;
 }
 
-.cursor.is-text .cursor__ring {
-  width: var(--s-1);
-  height: var(--s-1);
-  background: var(--cyan-500);
+.cursor.is-target .cursor__c {
+  border-color: var(--cyan-500);
+}
+
+.cursor.is-text .cursor__reticle {
+  --size: 18px;
+  --arm: 5px;
+}
+
+@keyframes cursor-spin-3d {
+  0% {
+    transform: translate(-50%, -50%) perspective(140px) rotateX(18deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) perspective(140px) rotateX(-18deg) rotateY(18deg) rotateZ(180deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) perspective(140px) rotateX(18deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor__reticle {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
 }

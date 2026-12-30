@@ -1,0 +1,79 @@
+/* Single-line straight horizontal skills marquee. Midnight Black + Electric Cobalt, no gradients. */
+.skills-ticker {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border-top: 1px solid var(--line-1);
+  border-bottom: 1px solid var(--line-1);
+  padding-block: 14px;
+}
+
+.skills-ticker__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: skills-ticker-scroll 42s linear infinite;
+}
+
+.skills-ticker:hover .skills-ticker__track,
+.skills-ticker:focus-within .skills-ticker__track {
+  animation-play-state: paused;
+}
+
+.skills-ticker__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 18px;
+  white-space: nowrap;
+  color: var(--t-2);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.skills-ticker__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyan-500);
+  flex: none;
+}
+
+@keyframes skills-ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-ticker {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .skills-ticker::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skills-ticker__track {
+    animation: none;
+  }
+
+  .skills-ticker__list[aria-hidden="true"] {
+    display: none;
+  }
+}

@@ -8,7 +8,6 @@ import { gsap } from 'gsap';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { BREAKPOINTS } from '../config';
 import { bindHeroBeat } from '../hero/v2/beat';
 import { attachSmoother, setRefreshHook } from './scroll';
 import { REVEAL_SELECTOR, type MotionHandle, type MotionOptions, type RevealKind } from './reveal';
@@ -26,10 +25,6 @@ const BLOCK_OFFSET_PX = 8;
 const REFRESH_DEBOUNCE_MS = 150;
 const REVEAL_EASE = 'power3.out';
 
-function matches(query: string): boolean {
-  return typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
-}
-
 /** `--d-slow` from the tokens, in seconds, so the CSS stays the single source of durations. */
 function slowSeconds(): number {
   const raw = getComputedStyle(document.documentElement).getPropertyValue('--d-slow').trim();
@@ -38,13 +33,8 @@ function slowSeconds(): number {
 }
 
 function smootherEligible(): boolean {
-  return (
-    matches(`(min-width: ${BREAKPOINTS.desktop}px)`) &&
-    matches('(pointer: fine)') &&
-    !matches('(prefers-reduced-motion: reduce)') &&
-    document.querySelector('#smooth-wrapper') !== null &&
-    document.querySelector('#smooth-content') !== null
-  );
+  // Native scrolling avoids ScrollSmoother transform-hijack lag alongside WebGL stages.
+  return false;
 }
 
 function revealKind(el: Element): RevealKind | null {

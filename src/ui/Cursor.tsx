@@ -76,7 +76,13 @@ function Reticle() {
 
   return (
     <div ref={ref} className="cursor" aria-hidden="true">
-      <span className="cursor__ring" />
+      <span className="cursor__reticle">
+        <i className="cursor__c cursor__c--tl" />
+        <i className="cursor__c cursor__c--tr" />
+        <i className="cursor__c cursor__c--bl" />
+        <i className="cursor__c cursor__c--br" />
+      </span>
+      <span className="cursor__dot" />
     </div>
   );
 }

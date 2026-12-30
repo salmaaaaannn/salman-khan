@@ -738,20 +738,22 @@
     padding: calc(var(--top) + 14px) 0 0;
     width: calc(100% - 2 * (var(--inset) + var(--gut)));
   }
-  .hv2__eyebrow { font-size: 0.625rem; margin-bottom: 12px; max-width: 30ch; }
-  .hv2__cta { margin-top: 14px; gap: 8px; }
-  .hv2__btn { min-height: 36px; padding: 0 12px; font-size: 0.6875rem; }
-  .hv2__name { font-size: clamp(2.6rem, 14.5vw, 4.4rem); }
-  .hv2__tag { font-size: clamp(1.1rem, 5.2vw, 1.5rem); margin-top: 12px; }
+  .hv2__eyebrow { font-size: 0.625rem; margin-bottom: 10px; max-width: 28ch; }
+  .hv2__cta { margin-top: 14px; gap: 8px; flex-wrap: wrap; }
+  .hv2__btn { min-height: 36px; padding: 0 12px; font-size: 0.75rem; }
+  .hv2__name { font-size: clamp(2.35rem, 11.5vw, 4rem); }
+  .hv2__tag { font-size: clamp(1.05rem, 4.5vw, 1.45rem); margin-top: 10px; }
 
   .hv2__badge {
-    --d: 56px;
-    top: auto;
-    bottom: calc(var(--inset) + var(--bar-h) + 150px);
-    padding: 8px 12px 8px 8px;
-    gap: 10px;
+    --d: 46px;
+    top: calc(var(--top) + 12px);
+    right: calc(var(--inset) + 12px);
+    bottom: auto;
+    padding: 6px 10px 6px 6px;
+    gap: 8px;
+    max-width: 190px;
   }
-  .hv2__badge-meta { font-size: 0.5625rem; gap: 3px; }
+  .hv2__badge-meta { font-size: 0.5625rem; gap: 2px; }
   .hv2__badge-meta b { font-size: 0.6875rem; }
   .hv2__badge-meta span:nth-child(3), .hv2__badge-links { display: none; }
 
@@ -778,16 +780,12 @@
   }
 }
 
-@media (max-width: 900px) and (max-height: 700px) {
-  .hv2__badge { display: none; }
-}
-
 @media (max-width: 520px) {
-  .hv2__bar { gap: 14px; padding: 0 14px; font-size: 0.5625rem; letter-spacing: 0.08em; }
-  .hv2__badge { display: none; }
-  /* Stacked and narrow: the operator stands in the middle of the screen and his head must stay clear of them. */
-  .hv2__cta { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .hv2__btn { min-height: 34px; padding: 0 10px; font-size: 0.625rem; letter-spacing: 0.08em; }
+  .hv2__bar { gap: 12px; padding: 0 12px; font-size: 0.5625rem; letter-spacing: 0.06em; }
+  .hv2__badge { --d: 40px; padding: 5px 9px 5px 5px; gap: 8px; }
+  .hv2__badge-meta span:first-child { display: none; }
+  .hv2__cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hv2__btn { min-height: 36px; padding: 0 12px; font-size: 0.75rem; letter-spacing: 0; }
   .hv2__console { font-size: 0.625rem; }
   .hv2__rtag { min-width: 8ch; }
 }

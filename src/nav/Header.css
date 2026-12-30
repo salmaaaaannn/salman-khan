@@ -62,9 +62,10 @@
 }
 
 .site-header__name {
-  display: none;
-  font-size: var(--fs-name);
+  display: inline;
+  font-size: 0.875rem;
   font-weight: var(--w-medium);
+  white-space: nowrap;
 }
 
 .site-header__nav {

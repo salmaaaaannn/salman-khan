@@ -265,3 +265,43 @@
 .vault__label::after {
   background: var(--line-1);
 }
+
+main,
+main > section {
+  overflow-x: clip;
+}
+
+.ct-email {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .dpl-rail__pill {
+    width: 100%;
+  }
+
+  .dpl-rail__list {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  .dpl-rail__item {
+    scroll-snap-align: start;
+  }
+
+  .ct-panel {
+    padding: var(--s-4);
+    gap: var(--s-4);
+  }
+
+  .ct-actions {
+    width: 100%;
+  }
+
+  .ct-actions .ct-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

@@ -400,11 +400,9 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   padding-bottom: var(--s-1);
-  border: var(--hairline);
+  border: 1px solid var(--line-1);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--g-0) 68%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: var(--surface);
   pointer-events: auto;
 }
 
@@ -422,7 +420,6 @@
   position: absolute;
   inset: 0;
   background: var(--cyan-500);
-  box-shadow: 0 0 var(--s-3) var(--cyan-500);
   transform-origin: left center;
   transform: scaleX(0);
 }
@@ -431,27 +428,17 @@
   position: absolute;
   left: 0;
   top: 50%;
-  width: 12px;
-  height: 12px;
-  margin-left: -6px;
-  margin-top: -6px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
   border-radius: var(--r-pill);
   background: var(--amber-400);
-  box-shadow:
-    0 0 var(--s-3) var(--amber-500),
-    0 0 var(--s-6) var(--amber-500);
   will-change: transform;
 }
 
 .flight__packet::before {
-  content: "";
-  position: absolute;
-  right: 50%;
-  top: 50%;
-  width: 96px;
-  height: 2px;
-  margin-top: -1px;
-  background: linear-gradient(to left, var(--amber-500), transparent);
+  content: none;
 }
 
 .flight__packet::after {

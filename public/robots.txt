@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harshalsaraogi.com/sitemap.xml
+Sitemap: https://khan-salman.vercel.app/sitemap.xml

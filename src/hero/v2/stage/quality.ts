@@ -24,9 +24,9 @@ export interface Quality {
 }
 
 export const TIERS: readonly Quality[] = [
-  { dpr: 2, msaa: 8, reflect: 768, shadowRes: 512, keyRes: 2048, drones: 6, packets: 4, sparkles: 1, noise: true },
-  { dpr: 1.5, msaa: 4, reflect: 384, shadowRes: 256, keyRes: 1024, drones: 4, packets: 2, sparkles: 0.5, noise: true },
-  { dpr: 1, msaa: 2, reflect: 0, shadowRes: 256, keyRes: 512, drones: 2, packets: 0, sparkles: 0, noise: false },
+  { dpr: 2, msaa: 8, reflect: 0, shadowRes: 256, keyRes: 1024, drones: 4, packets: 3, sparkles: 0.7, noise: false },
+  { dpr: 1.5, msaa: 4, reflect: 0, shadowRes: 256, keyRes: 512, drones: 3, packets: 2, sparkles: 0.4, noise: false },
+  { dpr: 1, msaa: 2, reflect: 0, shadowRes: 128, keyRes: 512, drones: 2, packets: 0, sparkles: 0, noise: false },
 ];
 
 export const LAST_TIER: Tier = 2;

@@ -13,6 +13,7 @@ import { PAGE_START_ID } from '../lib/scroll';
 import { Header } from '../nav/Header';
 import { SkipLink } from '../nav/SkipLink';
 import { Recognition } from '../recognition/Recognition';
+import { SkillsTicker } from '../skills/SkillsTicker';
 import '../ui/ui.css';
 import './Shell.css';
 
@@ -28,6 +29,7 @@ export function Shell() {
         <div id="smooth-content">
           <main id="main" tabIndex={-1}>
             <Hero />
+            <SkillsTicker />
             <HowIWork />
             <Deployments />
             <Capabilities />

@@ -208,7 +208,7 @@ export function Floor({ reflect, shadowRes }: FloorProps) {
           <meshBasicMaterial color="#3d74e0" toneMapped={false} transparent opacity={0.5 * F.ringOpacity} />
         </mesh>
       </group>
-      <ContactShadows position={[0, 0.012, 0]} opacity={F.shadow.opacity} scale={F.shadow.scale} blur={F.shadow.blur} far={F.shadow.far} resolution={shadowRes} color="#000000" />
+      <ContactShadows position={[0, 0.012, 0]} frames={1} opacity={F.shadow.opacity} scale={F.shadow.scale} blur={F.shadow.blur} far={F.shadow.far} resolution={shadowRes} color="#000000" />
     </group>
   );
 }

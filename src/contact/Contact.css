@@ -3,7 +3,7 @@
   --ct-ink: #030407;
   --ct-glass: rgba(14, 20, 25, 0.55);
   --ct-hi: rgba(255, 255, 255, 0.08);
-  --ct-display: clamp(4rem, 1rem + 11vw, 10rem);
+  --ct-display: clamp(2.5rem, 1rem + 9vw, 8.5rem);
   position: relative;
   isolation: isolate;
   overflow-x: clip;
